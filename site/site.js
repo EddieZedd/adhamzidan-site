@@ -151,7 +151,8 @@ azInit();
     });
   }
   function another() {
-    if (!widget) return;
+    if (!widget || stopped) return;
+    guard();
     widget.load(url(nextEntry()), { auto_play: false, visual: false, show_comments: false, show_teaser: false, hide_related: true, callback: playLoaded });
   }
 
@@ -192,6 +193,30 @@ azInit();
     });
   }
 
+  var watchdog = null, gotProgress = false;
+  function guard() {
+    // If nothing is actually heard within 8 seconds (blocked or unavailable track), try another one
+    clearTimeout(watchdog);
+    gotProgress = false;
+    watchdog = setTimeout(function () { if (!gotProgress && !stopped) another(); }, 8000);
+  }
+  function showCurrent(tries) {
+    widget.getCurrentSound(function (s) {
+      if (!s || !s.title) {
+        if (tries < 8) setTimeout(function () { showCurrent(tries + 1); }, 400);
+        return;
+      }
+      if (NEVER.test(s.title)) { another(); return; }
+      var a = bar.querySelector('.azp-title');
+      var who = s.user && s.user.username ? s.user.username : '';
+      a.textContent = s.title + (who && s.title.indexOf(who) < 0 ? ' | ' + who : '');
+      if (s.permalink_url) a.href = s.permalink_url;
+      bar.querySelector('.azp-pause').textContent = '❚❚';
+      bar.hidden = false;
+      document.body.style.paddingBottom = '64px';
+    });
+  }
+
   function start() {
     makeBar();
     var api = document.createElement('script');
@@ -199,26 +224,21 @@ azInit();
     api.onload = function () {
       widget = SC.Widget(frame);
       var E = SC.Widget.Events;
-      widget.bind(E.READY, playLoaded);
+      widget.bind(E.READY, function () { guard(); playLoaded(); });
       widget.bind(E.PLAY, function () {
         if (stopped) { widget.pause(); return; }
-        widget.getCurrentSound(function (s) {
-          if (!s) return;
-          if (NEVER.test(s.title || '')) { another(); return; }
-          var a = bar.querySelector('.azp-title');
-          var who = s.user && s.user.username ? s.user.username : '';
-          a.textContent = s.title + (who && s.title.indexOf(who) < 0 ? ' | ' + who : '');
-          if (s.permalink_url) a.href = s.permalink_url;
-          bar.querySelector('.azp-pause').textContent = '❚❚';
-          bar.hidden = false;
-          document.body.style.paddingBottom = '64px';
-        });
+        showCurrent(0);
       });
+      widget.bind(E.PLAY_PROGRESS, function (e) { if (e && e.currentPosition > 0) gotProgress = true; });
       widget.bind(E.PAUSE, function () { if (bar) bar.querySelector('.azp-pause').textContent = '▶'; });
       widget.bind(E.FINISH, another);
+      if (E.ERROR) widget.bind(E.ERROR, another);
     };
     document.head.appendChild(api);
   }
+
+  // SoundCloud does not let a page start its player on phones and tablets, so the player is desktop-only for now
+  if (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches) return;
 
   // Start on the first click anywhere on the site
   function first(e) {
