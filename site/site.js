@@ -128,9 +128,7 @@ azInit();
     'the-invisible-hands/sets/insect-dilemma-disallowed-b-w'
   ];
   var NEVER = /katalog|كتالوج|khyam|allami|painless listening|dublab|bollwerk/i;
-  try { if (sessionStorage.getItem('az-music') === 'off') return; } catch (e) {}
-
-  var bar, frame, widget, played = {}, entry = -1, stopped = false;
+  var bar, frame, widget, played = {}, entry = -1, stopped = false, cued = false;
   // Phones and tablets only let SoundCloud play when its own play button is tapped,
   // so there the player shows SoundCloud's player with a random record loaded, ready to tap.
   var PHONE = (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches) || /[?&]phone=1\b/.test(location.search);
@@ -149,8 +147,17 @@ azInit();
   // Once a track or album is loaded: play a random track from it
   function playLoaded() {
     widget.getSounds(function (s) {
+      if (PHONE) {
+        // On phones, never start or skip from code (that leaves the play button stuck).
+        // For an album, reload it starting at a random track, then wait for the visitor's tap.
+        if (s && s.length > 1 && !cued) {
+          cued = true;
+          widget.load(url(entry), { auto_play: false, visual: false, show_comments: false, show_teaser: false, hide_related: true, color: '#5f8e5c',
+            start_track: Math.floor(Math.random() * s.length), callback: function () { showCurrent(0); } });
+        } else showCurrent(0);
+        return;
+      }
       if (s && s.length > 1) widget.skip(Math.floor(Math.random() * s.length));
-      if (PHONE) { setTimeout(function () { widget.pause(); showCurrent(0); }, 400); return; }
       // skipping inside an album does not always start playback, so ask for it again
       setTimeout(function () { if (!stopped) widget.play(); }, 600);
     });
@@ -158,6 +165,7 @@ azInit();
   function another() {
     if (!widget || stopped) return;
     if (!PHONE) guard();
+    cued = false;
     widget.load(url(nextEntry()), { auto_play: false, visual: false, show_comments: false, show_teaser: false, hide_related: true, color: '#5f8e5c', callback: playLoaded });
   }
 
@@ -192,7 +200,6 @@ azInit();
     bar.querySelector('.azp-stop').addEventListener('click', function (e) {
       e.stopPropagation();
       stopped = true;
-      try { sessionStorage.setItem('az-music', 'off'); } catch (x) {}
       widget && widget.pause();
       bar.remove();
       document.body.style.paddingBottom = '';
