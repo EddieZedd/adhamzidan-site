@@ -207,3 +207,49 @@ for _p in _glob.glob(f'{OUT}/*.html'):
     _s = re.sub(r'href="style\.css(\?v=\w+)?"', f'href="style.css?v={_css}"', _s)
     _s = re.sub(r'src="site\.js(\?v=\w+)?"', f'src="site.js?v={_js}"', _s)
     open(_p, 'w').write(_s)
+
+# Search engines: a description per page, the page's real address, a sitemap and robots.txt,
+# and a short machine-readable profile on the home page. None of this changes how the site looks.
+import datetime as _dt
+SITE_URL = 'https://adhamzidan.com/'
+PAGE_DESC = {
+    'index.html': 'Adham Zidan (أدهم زيدان): composer, performer and sound sculptor. Cairo | Bern | Berlin.',
+    'about.html': 'About Adham Zidan (أدهم زيدان), composer, producer and sound engineer from Cairo, based in Berlin and working between Cairo, Bern and Berlin.',
+    'discography.html': 'Records Adham Zidan has played on, produced, recorded, mixed or mastered, with Maurice Louca, The Invisible Hands, Alvarius B., Nadah El Shazly and others.',
+    'music.html': 'Projects with Adham Zidan as composer or performer: How It Ends, Baskot Lel Baltageyya, Another Time Ensemble and The Invisible Hands.',
+    'sound.html': 'Adham Zidan as sound engineer: live sound and touring, studio work, and sound for film and theatre.',
+    'radio.html': 'Radio shows and podcasts by Adham Zidan: Kaleidophone on Ma3azef, Music from the Hive on stegi.radio, and the Katalog podcast for Mada Masr.',
+    'more.html': 'Curation, teaching, acting and voice work by Adham Zidan.',
+    'hire.html': 'Hire Adham Zidan for composition, arrangement, production, band work, music selection, curation, teaching, studio and live sound.',
+    'credits.html': 'Full credits for Adham Zidan as musician and as engineer.',
+}
+PROFILE = {
+    "@context": "https://schema.org", "@type": "Person",
+    "name": "Adham Zidan", "alternateName": "أدهم زيدان", "url": SITE_URL,
+    "image": SITE_URL + "images/og.jpg", "email": "mailto:eddie@adhamzidan.com",
+    "jobTitle": ["Composer", "Performer", "Sound engineer"],
+    "homeLocation": {"@type": "Place", "name": "Berlin"},
+    "sameAs": ["https://instagram.com/onehalfgoat", "https://soundcloud.com/adhamzidan",
+               "https://www.mixcloud.com/AdhamZidan/", "https://www.discogs.com/artist/4329090-Adham-Zidan"],
+}
+for _p in _glob.glob(f'{OUT}/*.html'):
+    _name = os.path.basename(_p)
+    _url = SITE_URL + ('' if _name == 'index.html' else _name)
+    _s = open(_p).read()
+    _d = html.escape(PAGE_DESC.get(_name, DESC))
+    _s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{_d}">', _s, count=1)
+    _s = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{_d}">', _s, count=1)
+    _extra = (f'<link rel="canonical" href="{_url}">\n<meta property="og:url" content="{_url}">\n'
+              '<meta property="og:site_name" content="Adham Zidan">\n<meta name="twitter:card" content="summary_large_image">\n')
+    if _name == 'index.html':
+        _extra += '<script type="application/ld+json">' + json.dumps(PROFILE, ensure_ascii=False) + '</script>\n'
+    _s = _s.replace('<meta name="theme-color"', _extra + '<meta name="theme-color"', 1)
+    open(_p, 'w').write(_s)
+_today = _dt.date.today().isoformat()
+with open(f'{OUT}/sitemap.xml', 'w') as _f:
+    _f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+    for _name in ['index.html'] + sorted(n for n in PAGE_DESC if n != 'index.html'):
+        _f.write(f'  <url><loc>{SITE_URL}{"" if _name == "index.html" else _name}</loc><lastmod>{_today}</lastmod></url>\n')
+    _f.write('</urlset>\n')
+with open(f'{OUT}/robots.txt', 'w') as _f:
+    _f.write(open(os.path.join(ROOT, 'tools', 'robots.txt')).read().rstrip() + f'\n\nSitemap: {SITE_URL}sitemap.xml\n')
