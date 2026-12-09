@@ -134,7 +134,7 @@ azInit();
   // Phones and tablets only let SoundCloud play when its own play button is tapped,
   // so there the player shows SoundCloud's player with a random record loaded, ready to tap.
   var PHONE = (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches) || /[?&]phone=1\b/.test(location.search);
-  var OPTS = '&auto_play=false&visual=false&show_comments=false&show_teaser=false&hide_related=true';
+  var OPTS = '&auto_play=false&visual=false&show_comments=false&show_teaser=false&hide_related=true&color=%235f8e5c';
 
   function url(i) { return 'https://soundcloud.com/' + SC_LIST[i]; }
   function nextEntry() {
@@ -223,7 +223,7 @@ azInit();
       if (s.permalink_url) a.href = s.permalink_url;
       bar.querySelector('.azp-pause').textContent = '❚❚';
       bar.hidden = false;
-      document.body.style.paddingBottom = PHONE ? '150px' : '64px';
+      document.body.style.paddingBottom = '64px';
     });
   }
 
