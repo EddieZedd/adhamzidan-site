@@ -158,7 +158,7 @@ azInit();
   function another() {
     if (!widget || stopped) return;
     if (!PHONE) guard();
-    widget.load(url(nextEntry()), { auto_play: false, visual: false, show_comments: false, show_teaser: false, hide_related: true, callback: playLoaded });
+    widget.load(url(nextEntry()), { auto_play: false, visual: false, show_comments: false, show_teaser: false, hide_related: true, color: '#5f8e5c', callback: playLoaded });
   }
 
   function makeBar() {
