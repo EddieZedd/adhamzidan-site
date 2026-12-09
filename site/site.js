@@ -23,7 +23,7 @@
       var n = 0;
       recs.forEach(function (r) {
         var c = r.getAttribute('data-cat');
-        var show = f === 'all' || c === f || c === 'both';
+        var show = f === 'all' || c === f || (f === 'music' && c === 'both');
         r.hidden = !show; if (show) n++;
       });
       if (count) count.textContent = n;

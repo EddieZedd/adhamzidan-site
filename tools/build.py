@@ -71,8 +71,8 @@ def radio(s):
                 f'style="border:0;display:block;width:100%" loading="lazy" {extra}></iframe>')
     mix = lambda feed: 'https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&light=0&feed=' + feed.replace('/', '%2F')
     reps = [
-        ('Mixcloud player', 'kaleidophone', embed(mix('/AdhamZidan/playlists/kaleidophone/'), 400, 'Kaleidophone on Mixcloud', 'allow="autoplay"')),
-        ('Mixcloud player', 'music-from-the-hive', embed(mix('/AdhamZidan/playlists/music-from-the-hive/'), 400, 'Music from the Hive on Mixcloud', 'allow="autoplay"')),
+        ('Mixcloud player', 'kaleidophone', embed(mix('/AdhamZidan/playlists/kaleidophone/'), 120, 'Kaleidophone on Mixcloud', 'allow="autoplay"')),
+        ('Mixcloud player', 'music-from-the-hive', embed(mix('/AdhamZidan/playlists/music-from-the-hive/'), 120, 'Music from the Hive on Mixcloud', 'allow="autoplay"')),
         ('SoundCloud', 'katalog-bltnm', embed('https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/mada-masr/katalog-bltnm-shabjdeed-al-nather-shabmouri03&color=%235f8e5c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false',
                                               166, 'Katalog episode 3 on SoundCloud', 'allow="autoplay"')),
         ('Apple Podcasts', 'podcasts.apple.com', embed('https://embed.podcasts.apple.com/tr/podcast/katalog-%D9%83%D8%AA%D8%A7%D9%84%D9%88%D8%AC/id1571743921?theme=dark',
@@ -130,6 +130,11 @@ for name, (fname, title) in PAGES.items():
         if rule not in css_rules: css_rules.append(rule)
     b = discography(full) if name == 'Discography' else body(full)
     b = mark_photo_sections(b, about=(name == 'About'))
+    n_ph = [0]
+    def lazy(m):
+        n_ph[0] += 1
+        return m.group(0) if n_ph[0] == 1 else m.group(0).replace('<img class="ph-img" ', '<img class="ph-img" loading="lazy" decoding="async" ', 1)
+    b = re.sub(r'<img class="ph-img" ', lazy, b)
     if name != 'Main': b = header(b)
     if name == 'Main':
         b = b.replace('<nav aria-label="Main" style="margin-top:128px;', '<nav class="home-nav" aria-label="Main" style="margin-top:128px;', 1)
@@ -174,7 +179,8 @@ head_tpl = '''<!doctype html>
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Oswald:wght@500&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Oswald:wght@500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Oswald:wght@500&display=swap"></noscript>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
