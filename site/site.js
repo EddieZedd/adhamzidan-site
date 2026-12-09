@@ -131,6 +131,9 @@ azInit();
   try { if (sessionStorage.getItem('az-music') === 'off') return; } catch (e) {}
 
   var bar, frame, widget, played = {}, entry = -1, stopped = false;
+  // Phones and tablets only let SoundCloud play when its own play button is tapped,
+  // so there the player shows SoundCloud's player with a random record loaded, ready to tap.
+  var PHONE = (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches) || /[?&]phone=1\b/.test(location.search);
   var OPTS = '&auto_play=false&visual=false&show_comments=false&show_teaser=false&hide_related=true';
 
   function url(i) { return 'https://soundcloud.com/' + SC_LIST[i]; }
@@ -147,13 +150,14 @@ azInit();
   function playLoaded() {
     widget.getSounds(function (s) {
       if (s && s.length > 1) widget.skip(Math.floor(Math.random() * s.length));
+      if (PHONE) { setTimeout(function () { widget.pause(); showCurrent(0); }, 400); return; }
       // skipping inside an album does not always start playback, so ask for it again
       setTimeout(function () { if (!stopped) widget.play(); }, 600);
     });
   }
   function another() {
     if (!widget || stopped) return;
-    guard();
+    if (!PHONE) guard();
     widget.load(url(nextEntry()), { auto_play: false, visual: false, show_comments: false, show_teaser: false, hide_related: true, callback: playLoaded });
   }
 
@@ -164,6 +168,7 @@ azInit();
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Music player');
     bar.hidden = true;
+    if (PHONE) bar.className = 'azp-phone';
     bar.innerHTML =
       '<span class="azp-note" aria-hidden="true">♫</span>' +
       '<a class="azp-title" target="_blank" rel="noopener" href="https://soundcloud.com/adhamzidan"></a>' +
@@ -218,7 +223,7 @@ azInit();
       if (s.permalink_url) a.href = s.permalink_url;
       bar.querySelector('.azp-pause').textContent = '❚❚';
       bar.hidden = false;
-      document.body.style.paddingBottom = '64px';
+      document.body.style.paddingBottom = PHONE ? '150px' : '64px';
     });
   }
 
@@ -229,7 +234,7 @@ azInit();
     api.onload = function () {
       widget = SC.Widget(frame);
       var E = SC.Widget.Events;
-      widget.bind(E.READY, function () { guard(); playLoaded(); });
+      widget.bind(E.READY, function () { if (!PHONE) guard(); playLoaded(); });
       widget.bind(E.PLAY, function () {
         if (stopped) { widget.pause(); return; }
         showCurrent(0);
@@ -237,13 +242,10 @@ azInit();
       widget.bind(E.PLAY_PROGRESS, function (e) { if (e && e.currentPosition > 0) gotProgress = true; });
       widget.bind(E.PAUSE, function () { if (bar) bar.querySelector('.azp-pause').textContent = '▶'; });
       widget.bind(E.FINISH, another);
-      if (E.ERROR) widget.bind(E.ERROR, another);
+      if (E.ERROR && !PHONE) widget.bind(E.ERROR, another);
     };
     document.head.appendChild(api);
   }
-
-  // SoundCloud does not let a page start its player on phones and tablets, so the player is desktop-only for now
-  if (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches) return;
 
   // Start on the first click anywhere on the site
   function first(e) {
