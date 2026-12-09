@@ -149,7 +149,7 @@ for name, (fname, title) in PAGES.items():
         b = b.replace('/_blob/2249bb2cf81330cc8390e9eafc14cc6e', 'images/name-home.png', 1)  # (canvas now uses it already)
         b = b.replace('<div style="flex:1.75 1 0;min-height:96px"></div>', '<div class="home-gap" style="flex:1.75 1 0;min-height:96px"></div>', 1)
         b = b.replace('<p style="margin:0;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center">', '<p class="home-contact" style="margin:0;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center">', 1)
-        b = b.replace('eddie@adhamzidan.com</a>', 'eddie@adhamzidan.com</a><span class="mbr"></span>', 1)
+        b = b.replace('☕</a></span>', '☕</a></span><span class="mbr"></span>', 1)
         assert b.count('class="mbr"') == 3 and 'home-gap' in b and 'home-contact' in b
     if name == 'Radio': b = radio(b)
     b = b.replace('/_blob/fc80a8308ba82d0f6828487b2e8390c0', 'images/name-home.png')  # header uses the home page name artwork
