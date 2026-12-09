@@ -1,10 +1,10 @@
 # adhamzidan.com
 
-Personal website of Adham Zidan (أدهم زيدان). Hosted on Netlify, which publishes the `site/` folder whenever this repository changes.
+Personal website of Adham Zidan (أدهم زيدان). Hosted on GitHub Pages, which publishes the `site/` folder whenever this repository changes.
 
 ## Folders
 
-- `site/` is the live website (HTML, `style.css`, `site.js`, `images/`). Netlify serves this folder.
+- `site/` is the live website (HTML, `style.css`, `site.js`, `images/`). GitHub Pages serves this folder.
 - `canvas/` is a copy of the design pages (`*.dc.html`) from the Claude design canvas "AdhamZidan.com". This is the master copy of the content.
 - `tools/` holds the build script and its pieces:
   - `build.py` turns `canvas/` into `site/`.
@@ -17,7 +17,7 @@ Personal website of Adham Zidan (أدهم زيدان). Hosted on Netlify, which 
 1. Edit the design on the canvas.
 2. Copy the changed canvas pages into `canvas/`. Upload any new images to `site/images/` and add them to `tools/blobnames.json`.
 3. Run `python3 tools/build.py`.
-4. Commit and push. Netlify publishes it within about a minute.
+4. Commit and push. GitHub Pages publishes it within a minute or two.
 
 ## Notes
 
