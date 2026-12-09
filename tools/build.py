@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Turn the design-canvas pages (canvas/*.dc.html) into the static, responsive site in site/.
+
+Run:  python3 tools/build.py
+"""
+import re, json, html, os, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+
+SRC = os.path.join(ROOT, 'canvas')
+OUT = os.path.join(ROOT, 'site')
+BLOBS = json.load(open(os.path.join(ROOT, 'tools', 'blobnames.json')))
+
+PAGES = {  # canvas file -> (output file, title)
+    'Main': ('index.html', 'Adham Zidan · أدهم زيدان'),
+    'About': ('about.html', 'About · Adham Zidan'),
+    'Discography': ('discography.html', 'Discography · Adham Zidan'),
+    'Music': ('music.html', 'Music · Adham Zidan'),
+    'Sound': ('sound.html', 'Sound · Adham Zidan'),
+    'Radio': ('radio.html', 'Radio · Adham Zidan'),
+    'More': ('more.html', 'More · Adham Zidan'),
+    'Hire': ('hire.html', 'Hire · Adham Zidan'),
+    'Credits': ('credits.html', 'Credits · Adham Zidan'),
+}
+DESC = 'Adham Zidan (أدهم زيدان): composer, performer and sound sculptor. Cairo | Bern | Berlin.'
+
+def blob(s):
+    return re.sub(r'/_blob/([0-9a-f]{32})', lambda m: 'images/' + BLOBS[m.group(1)], s)
+
+def links(s):
+    for k, (f, _) in PAGES.items():
+        s = s.replace(f'href="{k}.dc.html"', f'href="{f}"')
+    return s
+
+def helmet_css(s):
+    return re.search(r'<style>(.*?)</style>', s, re.S).group(1)
+
+def body(s):
+    a = s.index('</helmet>') + len('</helmet>')
+    b = s.index('</x-dc>')
+    return s[a:b].strip()
+
+# ---------- page-specific transforms ----------
+def mark_photo_sections(s, about=False):
+    def fix(m):
+        sec = m.group(0)
+        cls = 'ph about' if about else 'ph'
+        sec = sec.replace('<section style="position:relative;min-height', f'<section class="{cls}" style="position:relative;min-height', 1)
+        sec = re.sub(r'<img (src="[^"]*" alt="" style="position:absolute)', r'<img class="ph-img" \1', sec, count=1)
+        sec = re.sub(r'<p (style="position:absolute;bottom:16px)', r'<p class="ph-cap" \1', sec, count=1)
+        return sec
+    return re.sub(r'<section style="position:relative;min-height:[^"]*">.*?</section>', fix, s, flags=re.S)
+
+def header(s):
+    s = s.replace('<header class="wrap" style="', '<header class="wrap site-header" style="position:relative;', 1)
+    s = s.replace('<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:8px 28px">',
+                  '<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>\n'
+                  '<nav id="site-nav" class="site-nav" aria-label="Main" style="display:flex;flex-wrap:wrap;gap:8px 28px">', 1)
+    # nav links get their look from style.css (.site-nav a), not inline styles
+    def navlink(m):
+        cur = 'color:#5F8E5C' in m.group(2)
+        return f'<a href="{m.group(1)}"' + (' aria-current="page"' if cur else '') + '>'
+    nav_a = s.index('<nav id="site-nav"'); nav_b = s.index('</nav>', nav_a)
+    nav = re.sub(r'<a href="([A-Za-z]+\.dc\.html)" style="([^"]*)">', navlink, s[nav_a:nav_b])
+    s = s[:nav_a] + nav + s[nav_b:]
+    return s
+
+def radio(s):
+    def embed(src, h, label, extra=''):
+        return (f'<iframe class="embed" title="{label}" src="{src}" width="100%" height="{h}" '
+                f'style="border:0;display:block;width:100%" loading="lazy" {extra}></iframe>')
+    mix = lambda feed: 'https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&light=0&feed=' + feed.replace('/', '%2F')
+    reps = [
+        ('Mixcloud player', 'kaleidophone', embed(mix('/AdhamZidan/playlists/kaleidophone/'), 400, 'Kaleidophone on Mixcloud', 'allow="autoplay"')),
+        ('Mixcloud player', 'music-from-the-hive', embed(mix('/AdhamZidan/playlists/music-from-the-hive/'), 400, 'Music from the Hive on Mixcloud', 'allow="autoplay"')),
+        ('SoundCloud', 'katalog-bltnm', embed('https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/mada-masr/katalog-bltnm-shabjdeed-al-nather-shabmouri03&color=%235f8e5c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false',
+                                              166, 'Katalog episode 3 on SoundCloud', 'allow="autoplay"')),
+        ('Apple Podcasts', 'podcasts.apple.com', embed('https://embed.podcasts.apple.com/tr/podcast/katalog-%D9%83%D8%AA%D8%A7%D9%84%D9%88%D8%AC/id1571743921?theme=dark',
+                                                   450, 'Katalog on Apple Podcasts',
+                                                   'allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"')),
+    ]
+    for aria, key, rep in reps:
+        pat = re.compile(r'<div role="img" aria-label="' + re.escape(aria) + r'[^"]*"[^>]*>(?:(?!</div>).)*' + re.escape(key) + r'(?:(?!</div>).)*</div>', re.S)
+        s, n = pat.subn(rep, s, count=1)
+        assert n == 1, (aria, key)
+    return s
+
+def discography(full):
+    data = json.loads(re.search(r'const all = (\[.*?\]);', full, re.S).group(1))
+    cards = []
+    for x in data:
+        t = html.escape(x['title']); ar = html.escape(x['artist']); role = html.escape(x['role'])
+        cover = (f'<img src="{blob(x["cover"])}" alt="{t} cover" loading="lazy" style="width:100%;aspect-ratio:1 / 1;object-fit:cover;display:block">'
+                 if x.get('hasCover') else
+                 f'<div style="width:100%;aspect-ratio:1 / 1;background:{x["tone"]};display:flex;align-items:flex-end;padding:16px;box-sizing:border-box"><span class="disp" style="font-size:22px;line-height:1.05">{t}</span></div>')
+        inner = (f'<div class="cv">{cover}<div class="ov"><span>{role}</span></div></div>'
+                 f'<span style="font-size:16px;line-height:1.35"><em>{t}</em></span>'
+                 f'<span class="mut" style="font-size:15px;line-height:1.35">{ar} · {x["year"]}</span>')
+        if x.get('hasLink'):
+            cards.append(f'<a class="rec" data-cat="{x["cat"]}" href="{html.escape(x["url"])}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:10px">{inner}</a>')
+        else:
+            cards.append(f'<div class="rec" data-cat="{x["cat"]}" tabindex="0" style="display:flex;flex-direction:column;gap:10px">{inner}</div>')
+    filters = ''.join(f'<button type="button" class="filter{" on" if k=="all" else ""}" data-f="{k}">{lab}</button>'
+                      for k, lab in (('all', 'All'), ('music', 'Music'), ('sound', 'Sound')))
+    b = body(full)
+    b = re.sub(r'<sc-for list="\{\{filters\}\}".*?</sc-for>', filters, b, flags=re.S)
+    b = b.replace('{{count}} releases', f'<span class="count">{len(data)}</span> releases')
+    b = re.sub(r'<div style="display:grid;grid-template-columns:repeat\(auto-fill,minmax\(200px,1fr\)\);gap:36px 28px">\s*<sc-for list="\{\{items\}\}".*?</sc-for>\s*</div>',
+               '<div class="disco-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:36px 28px">\n' + '\n'.join(cards) + '\n</div>',
+               b, flags=re.S)
+    hint = 'Hover over a cover to see the role, click to listen'
+    assert hint in b
+    b = b.replace(hint, '<span class="hint-hover">' + hint + '</span><span class="hint-touch">Tap a cover to see the role, tap again to listen</span>', 1)
+    assert '{{' not in b, b[b.find('{{')-200:b.find('{{')+100]
+    return b
+
+FONTFACE = '''/* Use the Futura Condensed Medium already installed on Apple devices (no font files are shipped) */
+@font-face{font-family:'AZ Cond';src:local('Futura Condensed Medium'),local('Futura-CondensedMedium'),local('FuturaPT-CondMedium'),local('Futura PT Cond Medium');font-weight:100 900;font-display:swap}
+'''
+# ---------- build ----------
+css_rules = []
+pages_html = {}
+for name, (fname, title) in PAGES.items():
+    full = open(f'{SRC}/{name}.dc.html').read()
+    if name == 'Credits':  # Credits wording always follows the Discography wording
+        from sync_credits import sync
+        full, _ = sync(full, open(f'{SRC}/Discography.dc.html').read())
+    for rule in re.findall(r'[^{}]+\{[^{}]*\}', helmet_css(full)):
+        rule = rule.strip()
+        if rule not in css_rules: css_rules.append(rule)
+    b = discography(full) if name == 'Discography' else body(full)
+    b = mark_photo_sections(b, about=(name == 'About'))
+    if name != 'Main': b = header(b)
+    if name == 'Main':
+        b = b.replace('<nav aria-label="Main" style="margin-top:128px;', '<nav class="home-nav" aria-label="Main" style="margin-top:128px;', 1)
+        b = b.replace('>About</a>', '>About</a><span class="mbr"></span>', 1)
+        b = b.replace('>Sound</a>', '>Sound</a><span class="mbr"></span>', 1)
+        # cities line in normal case
+        b = b.replace('<p class="disp" style="font-size:20px;letter-spacing:0.16em;color:#A7A49D">CAIRO | BERN | BERLIN</p>',
+                      '<p class="disp" style="font-size:20px;letter-spacing:0.04em;color:#A7A49D;text-transform:none">Cairo | Bern | Berlin</p>', 1)
+        # tagline in the same Futura Condensed, normal case, as the cities line
+        b = b.replace('<p style="margin:0;font-size:20px;letter-spacing:0.02em;color:#D6D2CA">Composer', '<p class="disp" style="font-size:20px;letter-spacing:0.04em;color:#D6D2CA;text-transform:none;line-height:1.3">Composer', 1)
+        # name artwork with the Arabic nudged up a hair
+        b = b.replace('/_blob/2249bb2cf81330cc8390e9eafc14cc6e', 'images/name-home.png', 1)  # (canvas now uses it already)
+        b = b.replace('<div style="flex:1.75 1 0;min-height:96px"></div>', '<div class="home-gap" style="flex:1.75 1 0;min-height:96px"></div>', 1)
+        b = b.replace('<p style="margin:0;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center">', '<p class="home-contact" style="margin:0;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center">', 1)
+        b = b.replace('eddie@adhamzidan.com</a>', 'eddie@adhamzidan.com</a><span class="mbr"></span>', 1)
+        assert b.count('class="mbr"') == 3 and 'home-gap' in b and 'home-contact' in b
+    if name == 'Radio': b = radio(b)
+    b = b.replace('/_blob/fc80a8308ba82d0f6828487b2e8390c0', 'images/name-home.png')  # header uses the home page name artwork
+    b = links(blob(b))
+    # outbound links open in a new tab
+    b = re.sub(r'<a href="(https?://[^"]+)"(?![^>]*target=)', r'<a href="\1" target="_blank" rel="noopener"', b)
+    b = b.replace('<div style="background:#1A1D1E;color:#ECE8E1;', '<div class="site" style="background:#1A1D1E;color:#ECE8E1;', 1)
+    b = b.replace("'Futura Condensed Medium','Futura',Oswald", "'AZ Cond','Futura Condensed Medium','Futura',Oswald")
+    b = re.sub(r'>([^<]*)<', lambda m: '>' + m.group(1).replace(' · ', ' | ').replace('·', '|') + '<', b)
+    b = re.sub(r'(alt|aria-label|title)="([^"]*)"', lambda m: m.group(1) + '="' + m.group(2).replace(' · ', ' | ') + '"', b)
+    title = title.replace(' · ', ' | ')
+    pages_html[fname] = (title, b)
+
+head_tpl = '''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="https://adhamzidan.com/images/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1A1D1E">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Oswald:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+'''
+for fname, (title, b) in pages_html.items():
+    with open(f'{OUT}/{fname}', 'w') as f:
+        f.write(head_tpl.format(title=html.escape(title), desc=html.escape(DESC)) + b + '\n<script src="site.js"></script>\n</body>\n</html>\n')
+
+base_css = FONTFACE + '\n'.join(css_rules).replace("'Futura Condensed Medium','Futura',Oswald", "'AZ Cond','Futura Condensed Medium','Futura',Oswald")
+open(f'{OUT}/style.css', 'w').write(base_css + '\n' + open(os.path.join(ROOT, 'tools', 'extra.css')).read())
+print('built', list(pages_html))

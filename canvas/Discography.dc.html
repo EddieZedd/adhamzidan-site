@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Discography | Adham Zidan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&amp;family=Oswald:wght@500&amp;display=swap">
+<style>
+body{margin:0;background:#1A1D1E}
+a{color:#ECE8E1;text-decoration:none}a:hover{color:#5F8E5C}
+.disp{font-family:'Futura Condensed Medium','Futura',Oswald,sans-serif;font-stretch:condensed;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;margin:0;line-height:1}
+.lab{font-family:'Futura Condensed Medium','Futura',Oswald,sans-serif;font-stretch:condensed;font-weight:500;text-transform:uppercase;letter-spacing:0.12em;font-size:15px;color:#5F8E5C;margin:0}
+.mut{color:#A7A49D}
+.wrap{max-width:1240px;margin:0 auto;padding-left:40px;padding-right:40px}
+.row{display:flex;flex-wrap:wrap;gap:16px 48px}
+.side{flex:1 1 220px}
+.main{flex:999 1 560px;min-width:0}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid #4A4F51;font-family:'Futura Condensed Medium','Futura',Oswald,sans-serif;font-stretch:condensed;text-transform:uppercase;letter-spacing:0.08em}
+.cv{position:relative;display:block}
+.cv .ov{position:absolute;inset:0;background:rgba(14,16,17,0.84);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;opacity:0;transition:opacity .2s ease;font-size:15px;line-height:1.4;color:#ECE8E1}
+.cv:hover .ov{opacity:1}
+</style>
+</helmet>
+<div style="background:#1A1D1E;color:#ECE8E1;font-family:'Futura',Jost,sans-serif;font-size:18px;line-height:1.6">
+<header class="wrap" style="padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center">
+<a href="Main.dc.html" aria-label="Adham Zidan, home" style="display:flex;align-items:center;gap:16px">
+<img src="/_blob/cab3b31cf2050c6dc97808faf491a358" alt="" style="height:36px;width:auto">
+<img src="/_blob/bfc23990367e7f891bf43e340199a342" alt="Adham Zidan | أدهم زيدان" style="height:30px;width:auto;display:block">
+</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:8px 28px">
+<a href="About.dc.html" style="font-family:'Futura Condensed Medium','Futura',Oswald,sans-serif;font-stretch:condensed;text-transform:uppercase;letter-spacing:0.1em;font-size:18px;">About</a>
+<a href="Discography.dc.html" style="font-family:'Futura Condensed Medium','Futura',Oswald,sans-serif;font-stretch:condensed;text-transform:uppercase;letter-spacing:0.1em;font-size:18px;color:#5F8E5C;">Discography</a>
+<a href="Music.dc.html" style="font-family:'Futura Condensed Medium','Futura',Oswald,sans-serif;font-stretch:condensed;text-transform:uppercase;letter-spacing:0.1em;font-size:18px;">Music</a>
+<a href="Sound.dc.html" style="font-family:'Futura Condensed Medium','Futura',Oswald,sans-serif;font-stretch:condensed;text-transform:uppercase;letter-spacing:0.1em;font-size:18px;">Sound</a>
+<a href="Radio.dc.html" style="font-family:'Futura Condensed Medium','Futura',Oswald,sans-serif;font-stretch:condensed;text-transform:uppercase;letter-spacing:0.1em;font-size:18px;">Radio</a>
+<a href="More.dc.html" style="font-family:'Futura Condensed Medium','Futura',Oswald,sans-serif;font-stretch:condensed;text-transform:uppercase;letter-spacing:0.1em;font-size:18px;">More</a>
+<a href="Hire.dc.html" style="font-family:'Futura Condensed Medium','Futura',Oswald,sans-serif;font-stretch:condensed;text-transform:uppercase;letter-spacing:0.1em;font-size:18px;">Hire</a>
+</nav>
+</header>
+<section class="wrap" style="padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;gap:20px">
+<h1 class="disp" style="font-size:clamp(56px,8vw,112px);color:#4B6949">Discography</h1>
+<p class="mut" style="margin:0;max-width:1000px;font-size:21px;line-height:1.5">Hover over a cover to see the role, click to listen</p>
+</section>
+<section class="wrap" style="padding-bottom:24px;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-family:'Futura Condensed Medium','Futura',Oswald,sans-serif;font-stretch:condensed">
+<sc-for list="{{filters}}" as="fb" hint-placeholder-count="3"><button type="button" onClick="{{fb.pick}}" style="{{fb.style}}">{{fb.label}}</button></sc-for>
+<span class="mut" style="margin-left:8px;font-size:16px">{{count}} releases</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:36px 28px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="12">
+<sc-if value="{{it.hasLink}}" hint-placeholder-val="{{ true }}">
+<a href="{{it.url}}" style="display:flex;flex-direction:column;gap:10px">
+<div class="cv"><sc-if value="{{it.hasCover}}" hint-placeholder-val="{{ true }}"><img src="{{it.cover}}" alt="{{it.title}} cover" style="width:100%;aspect-ratio:1 / 1;object-fit:cover;display:block"></sc-if><sc-if value="{{it.noCover}}" hint-placeholder-val="{{ false }}"><div style="{{it.coverStyle}}"><span class="disp" style="font-size:22px;line-height:1.05;color:#ECE8E1">{{it.title}}</span></div></sc-if><div class="ov"><span>{{it.role}}</span></div></div>
+<span style="font-size:16px;line-height:1.35"><em>{{it.title}}</em></span>
+<span class="mut" style="font-size:15px;line-height:1.35">{{it.artist}} | {{it.year}}</span>
+</a>
+</sc-if>
+<sc-if value="{{it.noLink}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="cv"><sc-if value="{{it.hasCover}}" hint-placeholder-val="{{ true }}"><img src="{{it.cover}}" alt="{{it.title}} cover" style="width:100%;aspect-ratio:1 / 1;object-fit:cover;display:block"></sc-if><sc-if value="{{it.noCover}}" hint-placeholder-val="{{ false }}"><div style="{{it.coverStyle}}"><span class="disp" style="font-size:22px;line-height:1.05;color:#ECE8E1">{{it.title}}</span></div></sc-if><div class="ov"><span>{{it.role}}</span></div></div>
+<span style="font-size:16px;line-height:1.35"><em>{{it.title}}</em></span>
+<span class="mut" style="font-size:15px;line-height:1.35">{{it.artist}} | {{it.year}}</span>
+</div>
+</sc-if>
+</sc-for>
+</div>
+<a href="Credits.dc.html" class="disp" style="align-self:flex-start;font-size:15px;letter-spacing:0.12em;padding:10px 18px;border:1px solid #4A4F51">Full credits →</a>
+</section>
+<footer style="border-top:1px solid #2F3436;margin-top:40px">
+<div class="wrap" style="padding-top:64px;padding-bottom:48px;display:flex;flex-direction:column;gap:16px">
+<p class="lab">Contact</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:baseline;font-size:15px">
+<a href="mailto:eddie@adhamzidan.com" style="text-transform:lowercase;letter-spacing:0.02em">eddie@adhamzidan.com</a>
+<div style="display:flex;flex-wrap:wrap;gap:12px 24px" class="mut">
+<a href="https://instagram.com/onehalfgoat">Instagram</a>
+<a href="https://soundcloud.com/adhamzidan">SoundCloud</a>
+<a href="https://www.mixcloud.com/AdhamZidan/">Mixcloud</a>
+<a href="https://www.discogs.com/artist/4329090-Adham-Zidan">Discogs</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { f: 'all' }; }
+renderVals() {
+const all = [{"year": 2026, "artist": "Alvarius B.", "title": "Malarial Dream", "cat": "both", "url": "https://suncitygirls.bandcamp.com/album/malarial-dream", "hasLink": true, "cover": "/_blob/43e09a77b714324111a8975aa9d63312", "hasCover": true, "noCover": false, "tone": "#3A3F41", "role": "organ, synth, vocals | co-production, recording, mixing"}, {"year": 2026, "artist": "Bureau Bureau", "title": "High Society", "cat": "sound", "url": "https://bureaubureau.bandcamp.com/album/high-society-album", "hasLink": true, "cover": "/_blob/bcae661520c97e70486c6d4dd6127943", "hasCover": true, "noCover": false, "tone": "#4A3B32", "role": "recording, mixing"}, {"year": 2025, "artist": "Maurice Louca", "title": "Fera", "cat": "sound", "url": "https://mauricelouca.bandcamp.com/album/bar-y-fera", "hasLink": true, "cover": "/_blob/301a8dac75a96ed5fa4cce038249f4ae", "hasCover": true, "noCover": false, "tone": "#33403A", "role": "co-production, recording, mixing"}, {"year": 2025, "artist": "PRAED Orchestra!", "title": "The Dictionary of Lost Meanings", "cat": "sound", "url": "https://discrepant.bandcamp.com/album/the-dictionary-of-lost-meanings-2", "hasLink": true, "cover": "/_blob/4d06f8f1be074c958cce620c68a706a0", "hasCover": true, "noCover": false, "tone": "#3E3A48", "role": "mixing"}, {"year": 2025, "artist": "Cocon Javel", "title": "Put All Your Money Into Therapy", "cat": "sound", "url": "https://coconjavel.bandcamp.com/album/put-all-your-money-into-therapy", "hasLink": true, "cover": "/_blob/5163c9de21e5a588f552cb7b24f5c3f3", "hasCover": true, "noCover": false, "tone": "#47402F", "role": "recording"}, {"year": 2024, "artist": "The Handover", "title": "The Handover", "cat": "sound", "url": "https://sublime-frequencies.bandcamp.com/album/the-handover", "hasLink": true, "cover": "/_blob/37ad22b4832cc04f075d7b46c67d7274", "hasCover": true, "noCover": false, "tone": "#2F3B45", "role": "mastering"}, {"year": 2024, "artist": "Paula Sanchez", "title": "Sólo un pasaje", "cat": "sound", "url": "https://scatterarchive.bandcamp.com/album/s-lo-un-pasaje", "hasLink": true, "cover": "/_blob/9e63601d89cf79c4bb79cbdbd2cbb91b", "hasCover": true, "noCover": false, "tone": "#3A3F41", "role": "recording"}, {"year": 2024, "artist": "Asher Gamedze", "title": "Another Side with Another Time Ensemble", "cat": "both", "url": "https://music.apple.com/us/album/another-side-with-another-time-ensemble-live-in-cairo/1730995368", "hasLink": true, "cover": "/_blob/014d8dc410b98b70d60221c165d78f0f", "hasCover": true, "noCover": false, "tone": "#3E3A48", "role": "bass | initial mix"}, {"year": 2023, "artist": "Baskot Lel Baltageyya", "title": "Baskot Lel Baltageyya", "cat": "both", "url": "https://akuphone.bandcamp.com/album/baskot-lel-baltageyya", "hasLink": true, "cover": "/_blob/0b82c679eb92f7f17bd1d51e974aa4d6", "hasCover": true, "noCover": false, "tone": "#4A3B32", "role": "composition & arrangement | keys, synths, drum machines, backing vocals | production, recording, editing, mixing"}, {"year": 2023, "artist": "The Invisible Hands", "title": "The Big Minute", "cat": "both", "url": "https://suncitygirls.bandcamp.com/album/the-big-minute", "hasLink": true, "cover": "/_blob/f049a569eb37f5d0213ead79aed70e8b", "hasCover": true, "noCover": false, "tone": "#33403A", "role": "keyboards, vocals, electric bass | co-producer, recording, mixing"}, {"year": 2023, "artist": "The Dwarfs of East Agouza", "title": "High Tide in the Lowlands", "cat": "sound", "url": "https://mauricelouca1.bandcamp.com/album/high-tide-in-the-lowlands", "hasLink": true, "cover": "/_blob/256356b001ea6c9936f0f2d588f0f867", "hasCover": true, "noCover": false, "tone": "#47402F", "role": "mixing"}, {"year": 2023, "artist": "Aly Eissa", "title": "Gouda Bar", "cat": "sound", "url": "https://akuphone.bandcamp.com/album/gouda-bar", "hasLink": true, "cover": "/_blob/0fbb267d8c16a8dc1a978663731a909e", "hasCover": true, "noCover": false, "tone": "#2F3B45", "role": "mastering"}, {"year": 2023, "artist": "Praed", "title": "Kaf Afrit", "cat": "sound", "url": "https://akuphone.bandcamp.com/album/kaf-afrit", "hasLink": true, "cover": "/_blob/7421cb61fc842c4dcf4fe75e2f3c3035", "hasCover": true, "noCover": false, "tone": "#3A3F41", "role": "mixing"}, {"year": 2022, "artist": "Nancy Mounir", "title": "Nozhet El Nofous", "cat": "sound", "url": "https://nancymounir.bandcamp.com/album/nozhet-el-nofous", "hasLink": true, "cover": "/_blob/48643cbac63e4de77c14d2f991b60168", "hasCover": true, "noCover": false, "tone": "#4A3B32", "role": "mixing"}, {"year": 2022, "artist": "Moon Juice", "title": "Fuck Synchronization", "cat": "sound", "url": "https://moonjuicefucksynchronization.bandcamp.com/album/fuck-synchronization", "hasLink": true, "cover": "/_blob/8d74cfb2fa6cbd09bb3e9212c9cd3782", "hasCover": true, "noCover": false, "tone": "#33403A", "role": "recording"}, {"year": 2022, "artist": "Asher Gamedze w/ Xristian Espinoza & Alan Bishop", "title": "Out Side Work / Two Duets", "cat": "sound", "url": "https://gamedzeduos.bandcamp.com/album/out-side-work-two-duets-with-xristian-espinoza-and-alan-bishop", "hasLink": true, "cover": "/_blob/412d27b5e0240a7fafc78a95439d46aa", "hasCover": true, "noCover": false, "tone": "#3E3A48", "role": "recording"}, {"year": 2022, "artist": "The Dwarfs of East Agouza", "title": "Speaking in Tongues", "cat": "sound", "url": "#", "hasLink": false, "cover": "/_blob/5c13543f20092befa4fb9eed6619457b", "hasCover": true, "noCover": false, "tone": "#47402F", "role": "recording, mixing"}, {"year": 2021, "artist": "Alan Bishop", "title": "The Sea Between My Soul", "cat": "both", "url": "#", "hasLink": false, "cover": "/_blob/933cc90a12fe47e3e7a5425cb21983ac", "hasCover": true, "noCover": false, "tone": "#2F3B45", "role": "piano, organ, harpsichord, clavinet, backing vocals | co-producer, recording, mixing, sound design"}, {"year": 2021, "artist": "Natik Awayez", "title": "Manbarani", "cat": "both", "url": "https://natikawayez.bandcamp.com/album/manbarani", "hasLink": true, "cover": "/_blob/b968a4452baa81c303ef7e3725dc7bf7", "hasCover": true, "noCover": false, "tone": "#3A3F41", "role": "organ | recording, mixing"}, {"year": 2020, "artist": "The Dwarfs of East Agouza", "title": "The Green Dogs of Dahshur", "cat": "sound", "url": "https://akuphone.bandcamp.com/album/the-green-dogs-of-dahshur", "hasLink": true, "cover": "/_blob/aabfd9395dc271f99d899928d09f92f1", "hasCover": true, "noCover": false, "tone": "#4A3B32", "role": "recording"}, {"year": 2019, "artist": "The Dwarfs of East Agouza / Corsano & Orcutt", "title": "Electric Smog", "cat": "sound", "url": "#", "hasLink": false, "cover": "/_blob/c6fea34f47baa4bcc43ed144bb942a26", "hasCover": true, "noCover": false, "tone": "#33403A", "role": "recording, mixing"}, {"year": 2019, "artist": "Maurice Louca", "title": "Elephantine", "cat": "sound", "url": "https://mauricelouca.bandcamp.com/album/elephantine", "hasLink": true, "cover": "/_blob/b4cb8b88b27d79aa5b644ce857deff90", "hasCover": true, "noCover": false, "tone": "#3E3A48", "role": "recording (track 4), mixing"}, {"year": 2019, "artist": "The Clandestine Quartet", "title": "One for the Fossa, Two for the Wolverine", "cat": "sound", "url": "https://33-33.bandcamp.com/album/one-for-the-fossa-two-for-the-wolverine", "hasLink": true, "cover": "/_blob/2c3cbd080b8fcad5ac14ed8e818a853f", "hasCover": true, "noCover": false, "tone": "#47402F", "role": "mixing"}, {"year": 2019, "artist": "Land of Kush", "title": "Sand Enigma", "cat": "sound", "url": "https://landofkush.bandcamp.com/album/sand-enigma", "hasLink": true, "cover": "/_blob/3311b9f92d49751aaf50c496c0d6ff8a", "hasCover": true, "noCover": false, "tone": "#2F3B45", "role": "recording (Nadah El Shazly’s parts)"}, {"year": 2018, "artist": "Tarkamt", "title": "Live at the Necropolis", "cat": "sound", "url": "https://doomtrip.bandcamp.com/album/live-at-the-necropolis", "hasLink": true, "cover": "/_blob/0dc9769b7c2e30c7abe797c7875b7603", "hasCover": true, "noCover": false, "tone": "#3A3F41", "role": "recording, mixing"}, {"year": 2018, "artist": "The Dwarfs of East Agouza", "title": "Rats Don't Eat Synthesizers", "cat": "sound", "url": "https://akuphone.bandcamp.com/album/rats-don-t-eat-synthesizers", "hasLink": true, "cover": "/_blob/9a2448d2ad1e88b6a4aacc1df89eba52", "hasCover": true, "noCover": false, "tone": "#4A3B32", "role": "engineer, pre-mix"}, {"year": 2017, "artist": "Alvarius B.", "title": "With a Beaker on the Burner and an Otter in the Oven", "cat": "both", "url": "https://suncitygirls.bandcamp.com/album/with-a-beaker-on-the-burner-and-an-otter-in-the-oven", "hasLink": true, "cover": "/_blob/1ea7fa9871d080330b225b7356a8dbca", "hasCover": true, "noCover": false, "tone": "#33403A", "role": "co-producer, chief sound engineer, recording, mixing | also organ, piano, guitar, vocals"}, {"year": 2017, "artist": "Alvarius B. / Sir Richard Bishop", "title": "Strange Fruit", "cat": "both", "url": "#", "hasLink": false, "cover": "/_blob/018e97000b9092613e81a451bb9c9a93", "hasCover": true, "noCover": false, "tone": "#3E3A48", "role": "bass, organ | recording, mixing"}, {"year": 2017, "artist": "Youssra El Hawary", "title": "No'oum Nasyeen", "cat": "sound", "url": "https://youssraelhawary.bandcamp.com/album/nooum-nasyeen", "hasLink": true, "cover": "/_blob/740bd67eb981476523e604dfcbb9d760", "hasCover": true, "noCover": false, "tone": "#47402F", "role": "production, mixing, sound design"}, {"year": 2017, "artist": "Nadah El Shazly", "title": "Ahwar", "cat": "sound", "url": "https://nadahelshazly.bandcamp.com/album/ahwar", "hasLink": true, "cover": "/_blob/7969e983dd2b9c65ebb967ce8e722aa1", "hasCover": true, "noCover": false, "tone": "#2F3B45", "role": "vocal recording, additional guitar recording"}, {"year": 2017, "artist": "Lekhfa", "title": "Lekhfa", "cat": "sound", "url": "https://lekhfa.bandcamp.com/album/lekhfa", "hasLink": true, "cover": "/_blob/ca0edb8e570150a775bb8abc1ad8d6fa", "hasCover": true, "noCover": false, "tone": "#3A3F41", "role": "mixing (“Ayez Awsal”), with Khyam Allami"}, {"year": 2017, "artist": "Kelab", "title": "El 7ayah El Gamda", "cat": "sound", "url": "https://soundcloud.com/kelabcairo/sets/f9if36s4f0sl", "hasLink": true, "cover": "/_blob/a01c565d0813f4e47f8d2b7bc2e5cc72", "hasCover": true, "noCover": false, "tone": "#4A3B32", "role": "recording"}, {"year": 2017, "artist": "Hawas", "title": "Tal El Sahar", "cat": "sound", "url": "#", "hasLink": false, "cover": "/_blob/6bea62ae3e6a7baa211674d6edf713c1", "hasCover": true, "noCover": false, "tone": "#33403A", "role": "mixing"}, {"year": 2016, "artist": "Today Is Tomorrow", "title": "What's to Want", "cat": "both", "url": "https://todayistomorrow.bandcamp.com/album/whats-to-want", "hasLink": true, "cover": "/_blob/2c94c7413eab978b74e9ec014d29f775", "hasCover": true, "noCover": false, "tone": "#3E3A48", "role": "composition & arrangements | all instruments and vocals | production, recording"}, {"year": 2016, "artist": "The Dwarfs of East Agouza", "title": "Bes", "cat": "sound", "url": "https://thedwarfsofeastagouza.bandcamp.com/album/bes", "hasLink": true, "cover": "/_blob/a73f4d0b52540aa4a4fd1702761f8358", "hasCover": true, "noCover": false, "tone": "#47402F", "role": "pre-mix"}, {"year": 2015, "artist": "Les Petits Chats", "title": "Live in Concert 1971", "cat": "sound", "url": "#", "hasLink": false, "cover": "/_blob/85827c26a8b17f0c3bbc7e0aa04965d4", "hasCover": true, "noCover": false, "tone": "#2F3B45", "role": "audio restoration, mastering"}, {"year": 2014, "artist": "The Invisible Hands", "title": "Teslam", "cat": "both", "url": "https://suncitygirls.bandcamp.com/album/teslam", "hasLink": true, "cover": "/_blob/927688827658704690270995b8879af3", "hasCover": true, "noCover": false, "tone": "#3A3F41", "role": "organ, vocals, words & music | assistant audio engineer"}, {"year": 2013, "artist": "The Invisible Hands", "title": "Insect Dilemma / Disallowed", "cat": "music", "url": "https://suncitygirls.bandcamp.com/album/insect-dilemma-disallowed", "hasLink": true, "cover": "/_blob/725e8834630b42b3b9104589bd8522a9", "hasCover": true, "noCover": false, "tone": "#4A3B32", "role": "organ, vocals"}];
+const f = this.state.f;
+const keep = (x) => f === 'all' || x.cat === f || x.cat === 'both';
+const items = all.filter(keep).map((x) => ({ ...x, noLink: !x.hasLink, coverStyle: 'width:100%;aspect-ratio:1 / 1;background:' + x.tone + ';display:flex;align-items:flex-end;padding:16px;box-sizing:border-box' }));
+const mk = (id, label) => ({ label, pick: () => this.setState({ f: id }), style: 'min-height:44px;padding:0 20px;border:1px solid ' + (f === id ? '#5F8E5C' : '#4A4F51') + ';background:' + (f === id ? '#5F8E5C' : 'transparent') + ';color:' + (f === id ? '#1A1D1E' : '#ECE8E1') + ';font:inherit;cursor:pointer;text-transform:uppercase;letter-spacing:0.08em' });
+return { items, count: items.length, filters: [mk('all', 'All'), mk('music', 'Music'), mk('sound', 'Sound')] };
+}
+}
+</script>
+</body>
+</html>
