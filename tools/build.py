@@ -192,3 +192,15 @@ for fname, (title, b) in pages_html.items():
 base_css = FONTFACE + '\n'.join(css_rules).replace("'Futura Condensed Medium','Futura','Barlow Condensed'", "'AZ Cond','Futura Condensed Medium','Futura','Barlow Condensed'")
 open(f'{OUT}/style.css', 'w').write(base_css + '\n' + open(os.path.join(ROOT, 'tools', 'extra.css')).read())
 print('built', list(pages_html))
+
+# Cache-busting: point every page at the current versions of style.css and site.js,
+# so phones that cached an older copy pick up changes straight away.
+import hashlib, glob as _glob
+def _v(name):
+    return hashlib.md5(open(f'{OUT}/{name}', 'rb').read()).hexdigest()[:8]
+_css, _js = _v('style.css'), _v('site.js')
+for _p in _glob.glob(f'{OUT}/*.html'):
+    _s = open(_p).read()
+    _s = re.sub(r'href="style\.css(\?v=\w+)?"', f'href="style.css?v={_css}"', _s)
+    _s = re.sub(r'src="site\.js(\?v=\w+)?"', f'src="site.js?v={_js}"', _s)
+    open(_p, 'w').write(_s)
