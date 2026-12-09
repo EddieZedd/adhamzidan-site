@@ -157,7 +157,7 @@ for name, (fname, title) in PAGES.items():
     # outbound links open in a new tab
     b = re.sub(r'<a href="(https?://[^"]+)"(?![^>]*target=)', r'<a href="\1" target="_blank" rel="noopener"', b)
     b = b.replace('<div style="background:#1A1D1E;color:#ECE8E1;', '<div class="site" style="background:#1A1D1E;color:#ECE8E1;', 1)
-    b = b.replace("'Futura Condensed Medium','Futura',Oswald", "'AZ Cond','Futura Condensed Medium','Futura','Barlow Condensed'")
+    b = b.replace("'Futura Condensed Medium','Futura','Barlow Condensed'", "'AZ Cond','Futura Condensed Medium','Futura','Barlow Condensed'")
     b = re.sub(r'>([^<]*)<', lambda m: '>' + m.group(1).replace(' · ', ' | ').replace('·', '|') + '<', b)
     b = re.sub(r'(alt|aria-label|title)="([^"]*)"', lambda m: m.group(1) + '="' + m.group(2).replace(' · ', ' | ') + '"', b)
     title = title.replace(' · ', ' | ')
@@ -189,6 +189,6 @@ for fname, (title, b) in pages_html.items():
     with open(f'{OUT}/{fname}', 'w') as f:
         f.write(head_tpl.format(title=html.escape(title), desc=html.escape(DESC)) + b + '\n<script src="site.js"></script>\n</body>\n</html>\n')
 
-base_css = FONTFACE + '\n'.join(css_rules).replace("'Futura Condensed Medium','Futura',Oswald", "'AZ Cond','Futura Condensed Medium','Futura','Barlow Condensed'")
+base_css = FONTFACE + '\n'.join(css_rules).replace("'Futura Condensed Medium','Futura','Barlow Condensed'", "'AZ Cond','Futura Condensed Medium','Futura','Barlow Condensed'")
 open(f'{OUT}/style.css', 'w').write(base_css + '\n' + open(os.path.join(ROOT, 'tools', 'extra.css')).read())
 print('built', list(pages_html))
