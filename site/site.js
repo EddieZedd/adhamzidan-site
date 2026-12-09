@@ -132,7 +132,7 @@ azInit();
   // Phones and tablets only let SoundCloud play when its own play button is tapped,
   // so there the player shows SoundCloud's player with a random record loaded, ready to tap.
   var PHONE = (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches) || /[?&]phone=1\b/.test(location.search);
-  var OPTS = '&auto_play=false&visual=false&show_comments=false&show_teaser=false&hide_related=true';
+  var OPTS = '&auto_play=false&visual=false&show_comments=false&show_teaser=false&hide_related=true&color=%235f8e5c';
 
   function url(i) { return 'https://soundcloud.com/' + SC_LIST[i]; }
   function nextEntry() {
@@ -152,7 +152,7 @@ azInit();
         // For an album, reload it starting at a random track, then wait for the visitor's tap.
         if (s && s.length > 1 && !cued) {
           cued = true;
-          widget.load(url(entry), { auto_play: false, visual: false, show_comments: false, show_teaser: false, hide_related: true,
+          widget.load(url(entry), { auto_play: false, visual: false, show_comments: false, show_teaser: false, hide_related: true, color: '5f8e5c',
             start_track: Math.floor(Math.random() * s.length), callback: function () { showCurrent(0); } });
         } else showCurrent(0);
         return;
@@ -166,7 +166,7 @@ azInit();
     if (!widget || stopped) return;
     if (!PHONE) guard();
     cued = false;
-    widget.load(url(nextEntry()), { auto_play: false, visual: false, show_comments: false, show_teaser: false, hide_related: true, callback: playLoaded });
+    widget.load(url(nextEntry()), { auto_play: false, visual: false, show_comments: false, show_teaser: false, hide_related: true, color: '5f8e5c', callback: playLoaded });
   }
 
   function makeBar() {
