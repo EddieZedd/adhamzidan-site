@@ -106,13 +106,10 @@ azInit();
 })();
 
 // Random tune from SoundCloud, started by the visitor's first click.
-// Picks from soundcloud.com/adhamzidan (own tracks and reposts), never Katalog or the Khyam Allami interview.
+// Picks from soundcloud.com/adhamzidan (own tracks and reposts), never Katalog, the Khyam Allami interview, or the DJ mixes (Painless Listening, dublab, Radio Bollwerk).
 (function () {
   var SC_LIST = [
-    'adhamzidan/painless-listening-december-2025-at-prozess',
-    'adhamzidan/roundaroadandbackagain-a-playlist-for-dublab',
     'maurice-louca/sets/bar-y-fera',
-    'radiobollwerk/adham-zidan-ill-know-paradise',
     'maurice-louca/el-gawhara',
     'leguesswho/sets/asher-gamedze-with-another',
     'cookiesforthugs/sets/baskot-lel-baltageyya',
@@ -130,7 +127,7 @@ azInit();
     'todayistomorrow/sets/whats-to-want',
     'the-invisible-hands/sets/insect-dilemma-disallowed-b-w'
   ];
-  var NEVER = /katalog|كتالوج|khyam|allami/i;
+  var NEVER = /katalog|كتالوج|khyam|allami|painless listening|dublab|bollwerk/i;
   try { if (sessionStorage.getItem('az-music') === 'off') return; } catch (e) {}
 
   var bar, frame, widget, played = {}, entry = -1, stopped = false;
