@@ -106,13 +106,57 @@ azInit();
 })();
 
 // Random tune from SoundCloud, started by the visitor's first click.
-// Plays tracks from soundcloud.com/adhamzidan, never Katalog or the Khyam Allami interviews.
+// Picks from soundcloud.com/adhamzidan (own tracks and reposts), never Katalog or the Khyam Allami interview.
 (function () {
-  var PROFILE = 'https://soundcloud.com/adhamzidan';
+  var SC_LIST = [
+    'adhamzidan/painless-listening-december-2025-at-prozess',
+    'adhamzidan/roundaroadandbackagain-a-playlist-for-dublab',
+    'maurice-louca/sets/bar-y-fera',
+    'radiobollwerk/adham-zidan-ill-know-paradise',
+    'maurice-louca/el-gawhara',
+    'leguesswho/sets/asher-gamedze-with-another',
+    'cookiesforthugs/sets/baskot-lel-baltageyya',
+    'nancy-mounir/sets/nozhet-el-nofous-1',
+    'mostakell/ayez-awsal-lekhfa',
+    'kelabcairo/sets/f9if36s4f0sl',
+    'akuphone/sets/the-green-dogs-of-dahshur',
+    'landofkush/sets/sand-enigma',
+    'clandestinequartet/sets/one-for-the-fossa-two-for-the',
+    'youssraelhawary/sets/nooum-nasyeen',
+    'nadahelshazly/sets/ahwar-1',
+    'collapsingfaith/alvarius-b-wanted-man',
+    'nawarecordings/sets/the-dwarfs-of-east-agouza-bes',
+    'the-invisible-hands/sets/teslam',
+    'todayistomorrow/sets/whats-to-want',
+    'the-invisible-hands/sets/insect-dilemma-disallowed-b-w'
+  ];
   var NEVER = /katalog|كتالوج|khyam|allami/i;
   try { if (sessionStorage.getItem('az-music') === 'off') return; } catch (e) {}
 
-  var bar, frame, widget, count = 0, played = {}, current = -1, stopped = false;
+  var bar, frame, widget, played = {}, entry = -1, stopped = false;
+  var OPTS = '&auto_play=false&visual=false&show_comments=false&show_teaser=false&hide_related=true';
+
+  function url(i) { return 'https://soundcloud.com/' + SC_LIST[i]; }
+  function nextEntry() {
+    var c = [];
+    for (var i = 0; i < SC_LIST.length; i++) if (!played[i] && i !== entry) c.push(i);
+    if (!c.length) { played = {}; for (var j = 0; j < SC_LIST.length; j++) if (j !== entry) c.push(j); }
+    entry = c[Math.floor(Math.random() * c.length)];
+    played[entry] = true;
+    return entry;
+  }
+
+  // Once a track or album is loaded: play a random track from it
+  function playLoaded() {
+    widget.getSounds(function (s) {
+      if (s && s.length > 1) widget.skip(Math.floor(Math.random() * s.length));
+      else widget.play();
+    });
+  }
+  function another() {
+    if (!widget) return;
+    widget.load(url(nextEntry()), { auto_play: false, visual: false, show_comments: false, show_teaser: false, hide_related: true, callback: playLoaded });
+  }
 
   function makeBar() {
     bar = document.createElement('div');
@@ -123,7 +167,7 @@ azInit();
     bar.hidden = true;
     bar.innerHTML =
       '<span class="azp-note" aria-hidden="true">♫</span>' +
-      '<a class="azp-title" target="_blank" rel="noopener" href="' + PROFILE + '"></a>' +
+      '<a class="azp-title" target="_blank" rel="noopener" href="https://soundcloud.com/adhamzidan"></a>' +
       '<button type="button" class="azp-btn azp-pause" aria-label="Pause">❚❚</button>' +
       '<button type="button" class="azp-btn azp-next" aria-label="Another track">↻</button>' +
       '<button type="button" class="azp-btn azp-stop" aria-label="Stop music">×</button>';
@@ -134,10 +178,9 @@ azInit();
     frame.setAttribute('allow', 'autoplay');
     frame.setAttribute('aria-hidden', 'true');
     frame.tabIndex = -1;
-    frame.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(PROFILE) +
-      '&auto_play=false&visual=false&show_comments=false&show_teaser=false&hide_related=true';
+    frame.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(url(nextEntry())) + OPTS;
     bar.appendChild(frame);
-    bar.querySelector('.azp-next').addEventListener('click', function (e) { e.stopPropagation(); pick(); });
+    bar.querySelector('.azp-next').addEventListener('click', function (e) { e.stopPropagation(); another(); });
     bar.querySelector('.azp-pause').addEventListener('click', function (e) {
       e.stopPropagation();
       widget && widget.isPaused(function (p) { p ? widget.play() : widget.pause(); });
@@ -151,17 +194,6 @@ azInit();
     });
   }
 
-  function pick() {
-    if (!widget || !count) return;
-    var choices = [];
-    for (var i = 0; i < count; i++) if (!played[i] && i !== current) choices.push(i);
-    if (!choices.length) { played = {}; for (var j = 0; j < count; j++) if (j !== current) choices.push(j); }
-    if (!choices.length) return;
-    current = choices[Math.floor(Math.random() * choices.length)];
-    played[current] = true;
-    widget.skip(current);
-  }
-
   function start() {
     makeBar();
     var api = document.createElement('script');
@@ -169,14 +201,12 @@ azInit();
     api.onload = function () {
       widget = SC.Widget(frame);
       var E = SC.Widget.Events;
-      widget.bind(E.READY, function () {
-        widget.getSounds(function (s) { count = s.length; pick(); });
-      });
+      widget.bind(E.READY, playLoaded);
       widget.bind(E.PLAY, function () {
         if (stopped) { widget.pause(); return; }
         widget.getCurrentSound(function (s) {
           if (!s) return;
-          if (NEVER.test(s.title || '')) { pick(); return; }
+          if (NEVER.test(s.title || '')) { another(); return; }
           var a = bar.querySelector('.azp-title');
           var who = s.user && s.user.username ? s.user.username : '';
           a.textContent = s.title + (who && s.title.indexOf(who) < 0 ? ' | ' + who : '');
@@ -186,14 +216,14 @@ azInit();
         });
       });
       widget.bind(E.PAUSE, function () { if (bar) bar.querySelector('.azp-pause').textContent = '▶'; });
-      widget.bind(E.FINISH, pick);
+      widget.bind(E.FINISH, another);
     };
     document.head.appendChild(api);
   }
 
   // Start on the first click anywhere on the site
   function first(e) {
-    if (e.target.closest && e.target.closest('iframe, .filter, .menu-btn')) return;
+    if (e.target.closest && e.target.closest('.filter, .menu-btn')) return;
     document.removeEventListener('click', first, true);
     start();
   }
