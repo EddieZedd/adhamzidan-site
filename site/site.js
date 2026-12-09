@@ -191,6 +191,7 @@ azInit();
       try { sessionStorage.setItem('az-music', 'off'); } catch (x) {}
       widget && widget.pause();
       bar.remove();
+      document.body.style.paddingBottom = '';
     });
   }
 
@@ -213,6 +214,7 @@ azInit();
           if (s.permalink_url) a.href = s.permalink_url;
           bar.querySelector('.azp-pause').textContent = '❚❚';
           bar.hidden = false;
+          document.body.style.paddingBottom = '64px';
         });
       });
       widget.bind(E.PAUSE, function () { if (bar) bar.querySelector('.azp-pause').textContent = '▶'; });
