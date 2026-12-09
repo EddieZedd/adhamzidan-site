@@ -151,6 +151,9 @@ for name, (fname, title) in PAGES.items():
         b = b.replace('<p style="margin:0;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center">', '<p class="home-contact" style="margin:0;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center">', 1)
         b = b.replace('☕</a></span>', '☕</a></span><span class="mbr"></span>', 1)
         assert b.count('class="mbr"') == 3 and 'home-gap' in b and 'home-contact' in b
+        # use the visible screen height on phones (100vh on Android Chrome includes the hidden address bar)
+        b = b.replace("min-height:100vh;", "min-height:100vh;min-height:100svh;")
+        assert b.count("100svh") == 2
     if name == 'Radio': b = radio(b)
     b = b.replace('/_blob/fc80a8308ba82d0f6828487b2e8390c0', 'images/name-home.png')  # header uses the home page name artwork
     b = links(blob(b))
