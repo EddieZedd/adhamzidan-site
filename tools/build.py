@@ -76,7 +76,7 @@ def radio(s):
         ('SoundCloud', 'katalog-bltnm', embed('https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/mada-masr/katalog-bltnm-shabjdeed-al-nather-shabmouri03&color=%235f8e5c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false',
                                               166, 'Katalog episode 3 on SoundCloud', 'allow="autoplay"')),
         ('Apple Podcasts', 'podcasts.apple.com', embed('https://embed.podcasts.apple.com/tr/podcast/katalog-%D9%83%D8%AA%D8%A7%D9%84%D9%88%D8%AC/id1571743921?theme=dark',
-                                                   450, 'Katalog on Apple Podcasts',
+                                                   175, 'Katalog on Apple Podcasts',
                                                    'allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"')),
     ]
     for aria, key, rep in reps:
@@ -157,7 +157,7 @@ for name, (fname, title) in PAGES.items():
     # outbound links open in a new tab
     b = re.sub(r'<a href="(https?://[^"]+)"(?![^>]*target=)', r'<a href="\1" target="_blank" rel="noopener"', b)
     b = b.replace('<div style="background:#1A1D1E;color:#ECE8E1;', '<div class="site" style="background:#1A1D1E;color:#ECE8E1;', 1)
-    b = b.replace("'Futura Condensed Medium','Futura',Oswald", "'AZ Cond','Futura Condensed Medium','Futura',Oswald")
+    b = b.replace("'Futura Condensed Medium','Futura',Oswald", "'AZ Cond','Futura Condensed Medium','Futura','Barlow Condensed'")
     b = re.sub(r'>([^<]*)<', lambda m: '>' + m.group(1).replace(' · ', ' | ').replace('·', '|') + '<', b)
     b = re.sub(r'(alt|aria-label|title)="([^"]*)"', lambda m: m.group(1) + '="' + m.group(2).replace(' · ', ' | ') + '"', b)
     title = title.replace(' · ', ' | ')
@@ -179,8 +179,8 @@ head_tpl = '''<!doctype html>
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Oswald:wght@500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Oswald:wght@500&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Barlow+Condensed:wght@500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Barlow+Condensed:wght@500&display=swap"></noscript>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -189,6 +189,6 @@ for fname, (title, b) in pages_html.items():
     with open(f'{OUT}/{fname}', 'w') as f:
         f.write(head_tpl.format(title=html.escape(title), desc=html.escape(DESC)) + b + '\n<script src="site.js"></script>\n</body>\n</html>\n')
 
-base_css = FONTFACE + '\n'.join(css_rules).replace("'Futura Condensed Medium','Futura',Oswald", "'AZ Cond','Futura Condensed Medium','Futura',Oswald")
+base_css = FONTFACE + '\n'.join(css_rules).replace("'Futura Condensed Medium','Futura',Oswald", "'AZ Cond','Futura Condensed Medium','Futura','Barlow Condensed'")
 open(f'{OUT}/style.css', 'w').write(base_css + '\n' + open(os.path.join(ROOT, 'tools', 'extra.css')).read())
 print('built', list(pages_html))

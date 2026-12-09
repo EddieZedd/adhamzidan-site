@@ -21,7 +21,7 @@ Personal website of Adham Zidan (أدهم زيدان). Hosted on Netlify, which 
 
 ## Notes
 
-- Fonts: the site doesn't ship any font files. Apple devices use the Futura and Futura Condensed Medium they already have installed. Other devices get Jost and Oswald from Google Fonts.
+- Fonts: the site doesn't ship any font files. Apple devices use the Futura and Futura Condensed Medium they already have installed. Other devices get Jost and Barlow Condensed from Google Fonts.
 - Separators are shown as `|`. The build swaps any `·` for `|`.
 - Discography overlays use lowercase; the Credits page uses the same wording with a capital first letter.
 - No Spotify links or embeds anywhere.

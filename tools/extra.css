@@ -59,10 +59,10 @@ a:focus-visible,button:focus-visible,.rec:focus-visible{outline:2px solid #5F8E5
 
 /* make every condensed label use the same Futura Condensed Medium face as the titles */
 .site-nav a,.btn,.filter{font-weight:500}
-.filter{font-family:'AZ Cond','Futura Condensed Medium','Futura',Oswald,sans-serif;font-stretch:condensed}
+.filter{font-family:'AZ Cond','Futura Condensed Medium','Futura','Barlow Condensed',sans-serif;font-stretch:condensed}
 
 /* top menu (inner pages) */
-.site-nav a{font-family:'AZ Cond','Futura Condensed Medium','Futura',Oswald,sans-serif;font-stretch:condensed;font-weight:500;text-transform:uppercase;letter-spacing:0.1em;font-size:18px}
+.site-nav a{font-family:'AZ Cond','Futura Condensed Medium','Futura','Barlow Condensed',sans-serif;font-stretch:condensed;font-weight:500;text-transform:uppercase;letter-spacing:0.1em;font-size:18px}
 .site-nav a[aria-current="page"]{color:#5F8E5C}
 
 /* discography hint: hover wording on mouse screens, tap wording on touch screens */

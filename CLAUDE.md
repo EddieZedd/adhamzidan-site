@@ -12,5 +12,5 @@ House rules:
 - Separators are `|`, never `·`.
 - Discography overlay roles start with a lowercase letter. Credits copies the Discography wording with a capital first letter.
 - No Spotify anywhere.
-- Never ship font files. Futura comes from the visitor's own device, with Jost and Oswald from Google Fonts as fallbacks.
+- Never ship font files. Futura comes from the visitor's own device, with Jost and Barlow Condensed from Google Fonts as fallbacks.
 - The contact email is eddie@adhamzidan.com. No phone number or home address goes on the site.
