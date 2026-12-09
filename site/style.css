@@ -95,7 +95,7 @@ a:focus-visible,button:focus-visible,.rec:focus-visible{outline:2px solid #5F8E5
   .home-gap{flex:0.5 1 0!important;min-height:40px!important}
 }
 
-#az-player{font-family:'Futura',Jost,sans-serif;position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:10px;max-width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:8px 10px 8px 14px;background:rgba(26,29,30,0.94);border:1px solid #2F3436;font-size:13px;line-height:1.3;color:#A7A49D}
+#az-player{font-family:'Futura',Jost,sans-serif;position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:10px;max-width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:8px 10px 8px 14px;background:rgba(26,29,30,0.94);border:1px solid #2F3436;font-size:13px;line-height:1.3;color:#A7A49D}
 #az-player[hidden]{display:none}
 #az-player .azp-note{color:#5F8E5C}
 #az-player .azp-title{color:#ECE8E1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
