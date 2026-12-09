@@ -147,7 +147,8 @@ azInit();
   function playLoaded() {
     widget.getSounds(function (s) {
       if (s && s.length > 1) widget.skip(Math.floor(Math.random() * s.length));
-      else widget.play();
+      // skipping inside an album does not always start playback, so ask for it again
+      setTimeout(function () { if (!stopped) widget.play(); }, 600);
     });
   }
   function another() {
@@ -198,7 +199,11 @@ azInit();
     // If nothing is actually heard within 8 seconds (blocked or unavailable track), try another one
     clearTimeout(watchdog);
     gotProgress = false;
-    watchdog = setTimeout(function () { if (!gotProgress && !stopped) another(); }, 8000);
+    watchdog = setTimeout(function () {
+      if (gotProgress || stopped) return;
+      widget.play();
+      watchdog = setTimeout(function () { if (!gotProgress && !stopped) another(); }, 5000);
+    }, 4000);
   }
   function showCurrent(tries) {
     widget.getCurrentSound(function (s) {
