@@ -107,4 +107,4 @@ a:focus-visible,button:focus-visible,.rec:focus-visible{outline:2px solid #5F8E5
 #az-player.azp-phone .azp-pause{display:none}
 #az-player.azp-phone .azp-title,#az-player.azp-phone .azp-note{display:none}
 #az-player.azp-phone{align-items:center;padding:6px 4px 6px 10px}
-#az-player.azp-phone .azp-frame{position:static;order:-1;flex:1 1 auto;width:auto;min-width:0;height:20px;opacity:1;pointer-events:auto;filter:invert(1) hue-rotate(180deg) brightness(1.15)}
+#az-player.azp-phone .azp-frame{position:static;order:-1;flex:1 1 auto;width:auto;min-width:0;height:20px;opacity:1;pointer-events:auto;filter:invert(1) hue-rotate(277deg) saturate(0.55) brightness(1.15)}
