@@ -56,6 +56,9 @@ azInit();
     var u = new URL(a.href, location.href);
     if (u.origin !== location.origin) return false;
     if (/\.(pdf|jpe?g|png|webp|gif|mp3|wav|zip)$/i.test(u.pathname)) return false;
+    // a page in another folder (e.g. switching language) loads normally, with its own styles
+    var dir = function (p) { return p.replace(/[^\/]*$/, ''); };
+    if (dir(u.pathname) !== dir(location.pathname)) return false;
     return true;
   }
 

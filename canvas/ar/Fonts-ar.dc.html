@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Arabic text fonts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400&amp;family=Noto+Naskh+Arabic:wght@400&amp;family=Readex+Pro:wght@300&amp;family=Tajawal:wght@400&amp;family=Almarai:wght@400&amp;family=Noto+Sans+Arabic:wght@400&amp;display=swap">
+<style>
+body{margin:0;background:#1A1D1E}
+.w{font-family:'Waseem';font-weight:400}
+.row{display:grid;grid-template-columns:260px 1fr;gap:40px;padding:36px 0;border-top:1px solid #2F3436}
+.name{font-family:'Futura',Jost,sans-serif;font-size:15px;color:#5F8E5C;direction:ltr;text-align:left}
+.name small{display:block;color:#A7A49D;font-size:13px;margin-top:4px}
+h2{margin:0 0 14px;font-size:64px;line-height:1.25;color:#ECE8E1;font-weight:400}
+p{margin:0;font-size:18px;line-height:1.75;color:#A7A49D;max-width:760px}
+</style>
+</helmet>
+<div dir="rtl" style="background:#1A1D1E;color:#ECE8E1;padding:56px 64px 72px;font-family:'Futura',Jost,sans-serif">
+<p class="name" style="font-size:22px;color:#ECE8E1;margin-bottom:8px">Titles in Waseem, with a choice of text fonts</p>
+<p class="name" style="margin-bottom:40px;color:#A7A49D">Each row: the title is Waseem, the paragraph is the text font named on the left. Latin words stay in Futura.</p>
+
+<div class="row"><div class="name">IBM Plex Sans Arabic<small>previous text font, clean, modern</small></div><div><h2 class="w">الأيادي الخفية</h2><p style="font-family:'Futura','IBM Plex Sans Arabic',sans-serif">فرقة روك وفولك سايكيدليك من القاهرة تأسست عام 2011 مع Alan Bishop وآية حميدة وشريف المصري. موضوع الفيلم الوثائقي الذي عُرض في دوكومنتا 14 والبرليناله.</p></div></div>
+
+<div class="row"><div class="name">Noto Naskh Arabic<small>classic book script, most traditional</small></div><div><h2 class="w">الأيادي الخفية</h2><p style="font-family:'Futura','Noto Naskh Arabic',serif">فرقة روك وفولك سايكيدليك من القاهرة تأسست عام 2011 مع Alan Bishop وآية حميدة وشريف المصري. موضوع الفيلم الوثائقي الذي عُرض في دوكومنتا 14 والبرليناله.</p></div></div>
+
+<div class="row"><div class="name">Readex Pro (light)<small>geometric, airy, closest to Futura's feel</small></div><div><h2 class="w">الأيادي الخفية</h2><p style="font-family:'Futura','Readex Pro',sans-serif;font-weight:300">فرقة روك وفولك سايكيدليك من القاهرة تأسست عام 2011 مع Alan Bishop وآية حميدة وشريف المصري. موضوع الفيلم الوثائقي الذي عُرض في دوكومنتا 14 والبرليناله.</p></div></div>
+
+<div class="row"><div class="name">Tajawal<small>rounded, compact, light touch</small></div><div><h2 class="w">الأيادي الخفية</h2><p style="font-family:'Futura','Tajawal',sans-serif">فرقة روك وفولك سايكيدليك من القاهرة تأسست عام 2011 مع Alan Bishop وآية حميدة وشريف المصري. موضوع الفيلم الوثائقي الذي عُرض في دوكومنتا 14 والبرليناله.</p></div></div>
+
+<div class="row"><div class="name">Almarai<small>simple, even, very readable</small></div><div><h2 class="w">الأيادي الخفية</h2><p style="font-family:'Futura','Almarai',sans-serif">فرقة روك وفولك سايكيدليك من القاهرة تأسست عام 2011 مع Alan Bishop وآية حميدة وشريف المصري. موضوع الفيلم الوثائقي الذي عُرض في دوكومنتا 14 والبرليناله.</p></div></div>
+
+<div class="row"><div class="name">Noto Sans Arabic<small>chosen text font, neutral, plain</small></div><div><h2 class="w">الأيادي الخفية</h2><p style="font-family:'Futura','Noto Sans Arabic',sans-serif">فرقة روك وفولك سايكيدليك من القاهرة تأسست عام 2011 مع Alan Bishop وآية حميدة وشريف المصري. موضوع الفيلم الوثائقي الذي عُرض في دوكومنتا 14 والبرليناله.</p></div></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

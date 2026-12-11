@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Build the Arabic preview (canvas/ar/*-ar.dc.html) into an unlisted folder of the site.
+
+It is not linked from the English pages, not in the sitemap, and each page asks search
+engines not to index it. Run after tools/build.py:  python3 tools/build_ar.py
+"""
+import os, re
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FOLDER = 'ar-preview-k7m2q9'   # the unlisted address: adhamzidan.com/ar-preview-k7m2q9/
+
+src = open(os.path.join(ROOT, 'tools', 'build.py')).read()
+src = src[:src.index('# Cache-busting')]          # the page building part only
+
+def rep(a, b, n=1):
+    global src
+    assert src.count(a) == n, (a, src.count(a))
+    src = src.replace(a, b)
+
+rep("SRC = os.path.join(ROOT, 'canvas')", "SRC = os.path.join(ROOT, 'canvas', 'ar')")
+rep("OUT = os.path.join(ROOT, 'site')", f"OUT = os.path.join(ROOT, 'site', '{FOLDER}')\nos.makedirs(OUT, exist_ok=True)")
+rep(src[src.index('PAGES = {'):src.index('DESC =')], '''PAGES = {
+    'Main-ar': ('index.html', 'أدهم زيدان | Adham Zidan'),
+    'About-ar': ('about.html', 'نبذة | أدهم زيدان'),
+    'Discography-ar': ('discography.html', 'ألبومات | أدهم زيدان'),
+    'Music-ar': ('music.html', 'موسيقى | أدهم زيدان'),
+    'Sound-ar': ('sound.html', 'صوت | أدهم زيدان'),
+    'Radio-ar': ('radio.html', 'راديو | أدهم زيدان'),
+    'More-ar': ('more.html', 'المزيد | أدهم زيدان'),
+    'Hire-ar': ('hire.html', 'تعاون | أدهم زيدان'),
+    'Credits-ar': ('credits.html', 'قائمة الأعمال | أدهم زيدان'),
+}
+EN = {'Main': 'index.html', 'About': 'about.html', 'Discography': 'discography.html', 'Music': 'music.html', 'Sound': 'sound.html',
+      'Radio': 'radio.html', 'More': 'more.html', 'Hire': 'hire.html', 'Credits': 'credits.html'}
+''')
+rep("    if name == 'Credits':", "    if False:")
+rep("if name == 'Discography' else body(full)", "if name == 'Discography-ar' else body(full)")
+rep("    if name != 'Main': b = header(b)", "    b = re.sub(r'href=\"([A-Za-z]+)\\.dc\\.html\" lang=\"en\"', lambda m: f'href=\"../{EN[m.group(1)]}\" lang=\"en\"', b)\n    if name != 'Main-ar': b = header(b)")
+rep("    if name == 'Main':", "    if False:")
+rep("    if name == 'Radio': b = radio(b)", "    if name == 'Radio-ar': b = radio(b)")
+rep("""re.sub(r'<a href="([A-Za-z]+\\.dc\\.html)" style="([^"]*)">', navlink""", """re.sub(r'<a href="([A-Za-z]+-ar\\.dc\\.html)" style="([^"]*)">', navlink""")
+# Discography in Arabic
+rep("for k, lab in (('all', 'All'), ('music', 'Music'), ('sound', 'Sound')))", "for k, lab in (('all', 'الكل'), ('music', 'موسيقى'), ('sound', 'صوت')))")
+rep("    b = b.replace('{{count}} releases', f'<span class=\"count\">{len(data)}</span> releases')",
+    "    b = b.replace('الإصدارات: {{count}}', 'الإصدارات: <span class=\"count\">' + str(len(data)).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')) + '</span>')")
+rep("    hint = 'Hover over a cover to see the role, click to listen'", "    hint = 'مرّر المؤشر على الغلاف لترى الدور، واضغط للاستماع'")
+rep("<span class=\"hint-touch\">Tap a cover to see the role, tap again to listen</span>", "<span class=\"hint-touch\">المس الغلاف لترى الدور، والمسه مرة أخرى للاستماع</span>")
+# page head: Arabic, right to left, not for search engines, files one folder up
+rep('<html lang="en">', '<html lang="ar" dir="rtl">')
+rep('<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex, nofollow">')
+rep('family=Jost:wght@400;500&family=Barlow+Condensed:wght@500&display=swap', 'family=Jost:wght@400;500&family=Barlow+Condensed:wght@500&family=Aref+Ruqaa:wght@400;700&family=Noto+Sans+Arabic:wght@400;500&display=swap', 2)
+rep('href="images/favicon.png"', 'href="../images/favicon.png"')
+rep('href="images/apple-touch-icon.png"', 'href="../images/apple-touch-icon.png"')
+rep("'\\n<script src=\"site.js\"></script>\\n", "'\\n<script src=\"../site.js\"></script>\\n")
+
+exec(compile(src, 'build.py (Arabic)', 'exec'))
+
+# pictures live one folder up
+for fname in PAGES.values():
+    p = os.path.join(OUT, fname[0])
+    s = open(p).read()
+    import hashlib
+    _js = hashlib.md5(open(os.path.join(ROOT, 'site', 'site.js'), 'rb').read()).hexdigest()[:8]
+    _css = hashlib.md5(open(os.path.join(OUT, 'style.css'), 'rb').read()).hexdigest()[:8]
+    s = s.replace('src="../site.js"', f'src="../site.js?v={_js}"').replace('href="style.css"', f'href="style.css?v={_css}"')
+    s = s.replace('src="images/', 'src="../images/').replace("url('images/", "url('../images/").replace('url(images/', 'url(../images/')
+    open(p, 'w').write(s)
+s = open(os.path.join(OUT, 'style.css')).read().replace("url('images/", "url('../images/").replace('url(images/', 'url(../images/')
+open(os.path.join(OUT, 'style.css'), 'w').write(s)
+print('Arabic preview in site/' + FOLDER)
