@@ -64,6 +64,11 @@ for fname in PAGES.values():
     s = s.replace('src="../site.js"', f'src="../site.js?v={_js}"').replace('href="style.css"', f'href="style.css?v={_css}"')
     s = s.replace('src="images/', 'src="../images/').replace("url('images/", "url('../images/").replace('url(images/', 'url(../images/')
     open(p, 'w').write(s)
-s = open(os.path.join(OUT, 'style.css')).read().replace("url('images/", "url('../images/").replace('url(images/', 'url(../images/')
+s = open(os.path.join(OUT, 'style.css')).read() + '''
+/* Arabic preview: menu and filter buttons in Waseem at the sizes used on the canvas */
+[dir=rtl] .home-nav a{font-size:30px!important}
+[dir=rtl] .filter{font-family:'AZ Cond','Futura Condensed Medium','Futura','Barlow Condensed','Waseem','Aref Ruqaa',sans-serif!important;font-size:22px!important}
+'''
+s = s.replace("url('images/", "url('../images/").replace('url(images/', 'url(../images/')
 open(os.path.join(OUT, 'style.css'), 'w').write(s)
 print('Arabic preview in site/' + FOLDER)
