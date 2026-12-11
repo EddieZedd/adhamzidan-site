@@ -86,3 +86,9 @@ html[dir=rtl] #az-player:not(.azp-phone){right:auto;left:16px}
 s = s.replace("url('images/", "url('../images/").replace('url(images/', 'url(../images/')
 open(os.path.join(OUT, 'style.css'), 'w').write(s)
 print('Arabic preview in site/' + FOLDER)
+# the page links must carry the hash of the final style sheet, extra rules included
+_final = hashlib.md5(open(os.path.join(OUT, 'style.css'), 'rb').read()).hexdigest()[:8]
+for _f in os.listdir(OUT):
+    if _f.endswith('.html'):
+        _p = os.path.join(OUT, _f); _s = open(_p).read()
+        open(_p, 'w').write(re.sub(r'style\.css\?v=[0-9a-f]+', 'style.css?v=' + _final, _s))
