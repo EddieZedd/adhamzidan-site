@@ -33,9 +33,10 @@ a{color:#ECE8E1;text-decoration:none}a:hover{color:#5F8E5C}
 [dir=rtl] header nav a:not([lang=en]){font-size:27px!important}
 [dir=rtl] nav[aria-label=Main] > a.disp{font-size:30px!important}
 [dir=rtl] .btn{font-family:'Futura',Jost,'Noto Sans Arabic',sans-serif!important;font-stretch:normal;text-transform:none!important;font-size:16px}
-[dir=rtl] .proj3>article{display:grid!important;grid-template-rows:subgrid;grid-row:span 3;row-gap:12px;align-content:start}
+[dir=rtl] .proj3>article{display:grid!important;grid-template-rows:subgrid;grid-row:span 2;row-gap:12px;align-content:start}
 [dir=rtl] .proj3>article>h3{align-self:baseline}
-[dir=rtl] .proj3>article>.btn{justify-self:start;align-self:start;text-align:center;margin-top:-8px}
+[dir=rtl] .proj3 .pbody{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+[dir=rtl] .proj3 .pbody>.btn{text-align:center}
 </style>
 </helmet>
 <div dir="rtl" lang="ar" style="background:#1A1D1E;color:#ECE8E1;font-family:'Futura',Jost,'Noto Sans Arabic',sans-serif;font-size:18px;line-height:1.6">
@@ -97,16 +98,16 @@ a{color:#ECE8E1;text-decoration:none}a:hover{color:#5F8E5C}
 <div class="proj3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px">
 <article style="display:flex;flex-direction:column;gap:12px">
 <h3 class="disp ar-t" style="font-size:30px">زهر الخواجة</h3>
-<p class="mut" style="margin:0;font-size:17px">سلسلة من المؤلفات الاحتمالية لآلات أكوستيكية، تستكشف المساحة الهارمونية داخل المقام.</p>
+<div class="pbody"><p class="mut" style="margin:0;font-size:17px">سلسلة من المؤلفات الاحتمالية لآلات أكوستيكية، تستكشف المساحة الهارمونية داخل المقام.</p></div>
 </article>
 <article style="display:flex;flex-direction:column;gap:12px">
 <h3 class="disp" style="font-size:30px">Today Is Tomorrow</h3>
-<p class="mut" style="margin:0;font-size:17px">مشروع سايكيدليك منفرد يُغنّى بالإنجليزية. أول ألبوم&nbsp;<em>What’s to Want</em>&nbsp;نزل سنة ٢٠١٦.</p>
-<div class="btn mut" style="display:block;align-self:flex-start;border-style:dashed;min-height:0;padding:12px 24px;line-height:1.4"><a href="https://daily.bandcamp.com/scene-report/middle-east-rock-pop-artists-guide">Bandcamp Daily</a> | <a href="https://scenenoise.com/Reviews/album-review-adham-zidan-release-new-album-under-his-today-is-tomorrow-alias">SceneNoise</a></div>
+<div class="pbody"><p class="mut" style="margin:0;font-size:17px">مشروع سايكيدليك منفرد يُغنّى بالإنجليزية. أول ألبوم&nbsp;<em>What’s to Want</em>&nbsp;نزل سنة ٢٠١٦.</p>
+<div class="btn mut" style="display:block;align-self:flex-start;border-style:dashed;min-height:0;padding:12px 24px;line-height:1.4"><a href="https://daily.bandcamp.com/scene-report/middle-east-rock-pop-artists-guide">Bandcamp Daily</a> | <a href="https://scenenoise.com/Reviews/album-review-adham-zidan-release-new-album-under-his-today-is-tomorrow-alias">SceneNoise</a></div></div>
 </article>
 <article style="display:flex;flex-direction:column;gap:12px">
 <h3 class="disp ar-t" style="font-size:30px">مسيرة نحو المجهول</h3>
-<p class="mut" style="margin:0;font-size:17px">مجموعة ارتجالية مقرّها القاهرة.</p>
+<div class="pbody"><p class="mut" style="margin:0;font-size:17px">مجموعة ارتجالية مقرّها القاهرة.</p></div>
 </article>
 </div>
 </div>
