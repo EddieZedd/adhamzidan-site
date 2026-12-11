@@ -74,7 +74,7 @@ html[dir=rtl] #az-player:not(.azp-phone){right:auto;left:16px}
 @media (max-width:760px){
   html[dir=rtl] .ph-cap{right:auto!important;left:16px!important;text-align:left!important}
   html[dir=rtl] footer .wrap > div, html[dir=rtl] footer .wrap > div > span, html[dir=rtl] footer .wrap > div > div{align-items:center!important}
-  html[dir=rtl] section > p.mut[style*="21px"]{font-size:var(--ar-sub,15px)!important}
+  html[dir=rtl] p.page-sub{font-size:15px!important}
   html[dir=rtl] .site-nav{align-items:stretch!important}
   html[dir=rtl] .row:has(> .main ul), html[dir=rtl] .row:has(.proj3){row-gap:30px!important}
   html[dir=rtl] .site-nav a{text-align:left!important;justify-content:flex-end!important;top:0!important}
@@ -93,4 +93,10 @@ _final = hashlib.md5(open(os.path.join(OUT, 'style.css'), 'rb').read()).hexdiges
 for _f in os.listdir(OUT):
     if _f.endswith('.html'):
         _p = os.path.join(OUT, _f); _s = open(_p).read()
-        open(_p, 'w').write(re.sub(r'style\.css\?v=[0-9a-f]+', 'style.css?v=' + _final, _s))
+        _s = re.sub(r'style\.css\?v=[0-9a-f]+', 'style.css?v=' + _final, _s)
+        _h = _s.find('</h1>')
+        if _h > 0:
+            _m = re.compile(r'<p class="mut"(?= style="[^"]*21px)').search(_s, _h)
+            if _m and _m.start() - _h < 600:
+                _s = _s[:_m.start()] + '<p class="mut page-sub"' + _s[_m.end():]
+        open(_p, 'w').write(_s)
