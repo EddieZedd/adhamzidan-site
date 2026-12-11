@@ -70,6 +70,12 @@ s = open(os.path.join(OUT, 'style.css')).read() + '''
 [dir=rtl] .filter{font-family:'AZ Cond','Futura Condensed Medium','Futura','Barlow Condensed','Waseem','Aref Ruqaa',sans-serif!important;font-size:22px!important}
 /* the random player sits bottom left in Arabic */
 html[dir=rtl] #az-player:not(.azp-phone){right:auto;left:16px}
+/* phones: photo caption bottom left, footer icons centred on the email line, smaller page subtitles */
+@media (max-width:760px){
+  html[dir=rtl] .ph-cap{right:auto!important;left:16px!important;text-align:left!important}
+  html[dir=rtl] footer .wrap > div, html[dir=rtl] footer .wrap > div > span, html[dir=rtl] footer .wrap > div > div{align-items:center!important}
+  html[dir=rtl] section > p.mut[style*="font-size:21px"]{font-size:var(--ar-sub,15px)!important}
+}
 /* phones and narrow windows: fixed text widths from the canvas give way, long lines wrap */
 @media (max-width:1024px){
   [dir=rtl] [style*="width: "]{width:auto!important;max-width:100%!important}
