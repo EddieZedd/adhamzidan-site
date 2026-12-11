@@ -26,6 +26,7 @@ a:hover{color:#5F8E5C}
 [dir=rtl] .btn{font-family:'Futura',Jost,'Noto Sans Arabic',sans-serif!important;font-stretch:normal;text-transform:none!important;font-size:16px}
 [dir=rtl] .proj3>article{display:grid!important;grid-template-rows:subgrid;grid-row:span 3;row-gap:12px;align-content:start}
 [dir=rtl] .proj3>article>h3{align-self:baseline}
+[dir=rtl] .proj3>article>.btn{justify-self:start;align-self:start;text-align:center;margin-top:-8px}
 .cv{position:relative;display:block}
 .cv .ov{position:absolute;inset:0;background:rgba(14,16,17,0.84);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;opacity:0;transition:opacity .2s ease;font-size:15px;line-height:1.4;color:#ECE8E1}
 .cv:hover .ov{opacity:1}
