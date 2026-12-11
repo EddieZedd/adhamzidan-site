@@ -24,13 +24,13 @@ a:hover{color:#5F8E5C}
 [dir=rtl] header nav a:not([lang=en]){font-size:27px!important}
 [dir=rtl] nav[aria-label=Main] > a.disp{font-size:30px!important}
 [dir=rtl] .btn{font-family:'Futura',Jost,'Noto Sans Arabic',sans-serif!important;font-stretch:normal;text-transform:none!important;font-size:16px}
+.cv{position:relative;display:block}
+.cv .ov{position:absolute;inset:0;background:rgba(14,16,17,0.84);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;opacity:0;transition:opacity .2s ease;font-size:15px;line-height:1.4;color:#ECE8E1}
+.cv:hover .ov{opacity:1}
 [dir=rtl] .proj3>article{display:grid!important;grid-template-rows:subgrid;grid-row:span 2;row-gap:12px;align-content:start}
 [dir=rtl] .proj3>article>h3{align-self:baseline}
 [dir=rtl] .proj3 .pbody{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 [dir=rtl] .proj3 .pbody>.btn{text-align:center}
-.cv{position:relative;display:block}
-.cv .ov{position:absolute;inset:0;background:rgba(14,16,17,0.84);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;opacity:0;transition:opacity .2s ease;font-size:15px;line-height:1.4;color:#ECE8E1}
-.cv:hover .ov{opacity:1}
 /* ---------- shared additions ---------- */
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
