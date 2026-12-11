@@ -20,7 +20,7 @@ a:hover{color:#5F8E5C}
 [dir=rtl] .row{align-items:baseline}
 [dir=rtl] .lab{font-size:33px!important;line-height:1.1!important}
 [dir=rtl] h1.disp{font-size:clamp(84px,12vw,168px)!important}
-[dir=rtl] h3.ar-t{font-size:44px!important}
+[dir=rtl] h3.ar-t{font-size:42px!important}
 [dir=rtl] header nav a:not([lang=en]){font-size:27px!important}
 [dir=rtl] nav[aria-label=Main] > a.disp{font-size:30px!important}
 [dir=rtl] .btn{font-family:'Futura',Jost,'Noto Sans Arabic',sans-serif!important;font-stretch:normal;text-transform:none!important;font-size:16px}
