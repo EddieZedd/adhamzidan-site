@@ -74,7 +74,8 @@ html[dir=rtl] #az-player:not(.azp-phone){right:auto;left:16px}
 @media (max-width:760px){
   html[dir=rtl] .ph-cap{right:auto!important;left:16px!important;text-align:left!important}
   html[dir=rtl] footer .wrap > div, html[dir=rtl] footer .wrap > div > span, html[dir=rtl] footer .wrap > div > div{align-items:center!important}
-  html[dir=rtl] section > p.mut[style*="font-size:21px"]{font-size:var(--ar-sub,15px)!important}
+  html[dir=rtl] section > p.mut[style*="21px"]{font-size:var(--ar-sub,15px)!important}
+  html[dir=rtl] .site-nav{align-items:stretch!important}
   html[dir=rtl] .site-nav a{text-align:left!important;justify-content:flex-end!important;top:0!important}
 }
 /* phones and narrow windows: fixed text widths from the canvas give way, long lines wrap */
