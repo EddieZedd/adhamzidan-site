@@ -25,7 +25,7 @@ function azInit() {
         var show = f === 'all' || c === f || (f === 'music' && c === 'both');
         r.hidden = !show; if (show) n++;
       });
-      if (count) count.textContent = n;
+      if (count) count.textContent = document.documentElement.dir === 'rtl' ? String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }) : n;
     });
   });
   var touch = window.matchMedia('(hover: none)');

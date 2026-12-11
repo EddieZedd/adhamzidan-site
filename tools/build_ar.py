@@ -68,6 +68,13 @@ s = open(os.path.join(OUT, 'style.css')).read() + '''
 /* Arabic preview: menu and filter buttons in Waseem at the sizes used on the canvas */
 [dir=rtl] .home-nav a{font-size:30px!important}
 [dir=rtl] .filter{font-family:'AZ Cond','Futura Condensed Medium','Futura','Barlow Condensed','Waseem','Aref Ruqaa',sans-serif!important;font-size:22px!important}
+/* the random player sits bottom left in Arabic */
+html[dir=rtl] #az-player:not(.azp-phone){right:auto;left:16px}
+/* phones and narrow windows: fixed text widths from the canvas give way, long lines wrap */
+@media (max-width:1024px){
+  [dir=rtl] [style*="width: "]{width:auto!important;max-width:100%!important}
+  [dir=rtl] p{white-space:normal!important}
+}
 '''
 s = s.replace("url('images/", "url('../images/").replace('url(images/', 'url(../images/')
 open(os.path.join(OUT, 'style.css'), 'w').write(s)
