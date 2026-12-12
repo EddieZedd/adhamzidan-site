@@ -83,7 +83,7 @@ html[dir=rtl] .home-bot{display:none}
   html[dir=rtl] .home-nav a{font-size:24px!important;line-height:1.6!important}
   html[dir=rtl] .home-gap{flex:0 0 44px!important;min-height:44px!important}
   html[dir=rtl] .lang-switch{left:0}
-  html[dir=rtl] .home-contact .coffee{font-size:22px;line-height:1}
+  html[dir=rtl] footer .wrap > div{flex-direction:row!important}
   html[dir=rtl] .site-nav{align-items:stretch!important}
   html[dir=rtl] .row:has(> .main ul), html[dir=rtl] .row:has(.proj3){row-gap:30px!important}
   html[dir=rtl] .site-nav a{text-align:left!important;justify-content:flex-end!important;top:0!important}
@@ -111,7 +111,7 @@ for _f in os.listdir(OUT):
         if _f == 'index.html':
             _s = _s.replace('<nav aria-label="Main" style="margin-top:128px;', '<nav class="home-nav" aria-label="Main" style="margin-top:128px;', 1)
             _s = _s.replace('>نبذة</a>', '>نبذة</a><span class="mbr"></span>', 1).replace('>صوت</a>', '>صوت</a><span class="mbr"></span>', 1)
-            _s = _s.replace('<span style="display:inline-flex;gap:inherit;align-items:baseline"><a href="mailto:eddie@adhamzidan.com">eddie@adhamzidan.com</a>', '<a href="mailto:eddie@adhamzidan.com">eddie@adhamzidan.com</a><span class="mbr"></span>', 1)
+            _s = _s.replace('<span style="display:inline-flex;gap:inherit;align-items:baseline"><a href="mailto:eddie@adhamzidan.com">eddie@adhamzidan.com</a></span>', '<a href="mailto:eddie@adhamzidan.com">eddie@adhamzidan.com</a><span class="mbr"></span>', 1)
             _s = _s.replace('aria-label="Buy Me a Coffee">☕</a></span>', 'aria-label="Buy Me a Coffee" class="coffee">☕</a>', 1)
             _s = _s.replace('<p style="margin:0;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center">', '<p class="home-contact" style="margin:0;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;align-items:center">', 1)
             _s = _s.replace('<div style="flex:1.75 1 0;min-height:96px"></div>', '<div class="home-gap" style="flex:1.75 1 0;min-height:96px"></div>', 1)
