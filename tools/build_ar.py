@@ -115,7 +115,7 @@ for _f in os.listdir(OUT):
             _s = _s.replace('>نبذة</a>', '>نبذة</a><span class="mbr"></span>', 1).replace('>صوت</a>', '>صوت</a><span class="mbr"></span>', 1)
             _s = _s.replace('<span style="display:inline-flex;gap:inherit;align-items:baseline"><a href="mailto:eddie@adhamzidan.com">eddie@adhamzidan.com</a></span>', '<a href="mailto:eddie@adhamzidan.com">eddie@adhamzidan.com</a><span class="mbr"></span>', 1)
             _s = _s.replace('aria-label="Buy Me a Coffee">☕</a></span>', 'aria-label="Buy Me a Coffee" class="coffee">☕</a>', 1)
-            _s = _s.replace('<p style="margin:0;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center">', '<p class="home-contact" style="margin:0;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;align-items:center">', 1)
+            _s = _s.replace('<p style="margin:0;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;', '<p class="home-contact" style="margin:0;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;', 1)
             _s = _s.replace('<div style="flex:1.75 1 0;min-height:96px"></div>', '<div class="home-gap" style="flex:1.75 1 0;min-height:96px"></div>', 1)
             _s = _s.replace('<p style="margin:0;font-size:24px;', '<p class="home-tag" style="margin:0;font-size:24px;')
             _s = _s.replace('<div style="flex:1 1 0;min-height:96px"></div>', '<div class="home-top" style="flex:1 1 0;min-height:96px"></div>', 1)
@@ -124,5 +124,5 @@ for _f in os.listdir(OUT):
             _s = _s.replace('<nav class="home-nav"', '<div class="home-mid"></div>\n<nav class="home-nav"', 1)
             _s = _s.replace('min-height:100vh;', 'min-height:100vh;min-height:100svh;')
             assert _s.count('100svh') == 2, 'svh'
-            assert _s.count('class="mbr"') == 3 and _s.count('home-tag') == 2 and 'class="coffee"' in _s, 'home page markup changed'
+            assert 'home-contact' in _s and _s.count('class="mbr"') == 3 and _s.count('home-tag') == 2 and 'class="coffee"' in _s, 'home page markup changed'
         open(_p, 'w').write(_s)
