@@ -155,6 +155,7 @@ html[dir=rtl] .home-bot,html[dir=rtl] .home-mid{display:none}
   html[dir=rtl] .home-nav{margin-top:62px!important}
   html[dir=rtl] .home-contact{margin-bottom:2px!important}
   html[dir=rtl] .home-nav a:first-child + .mbr{height:3.5px!important}
+  html.no-waseem[dir=rtl] .home-nav a:first-child + .mbr{height:9.5px!important}
   html[dir=rtl] .lang-switch{left:0}
   html[dir=rtl] footer .wrap > div{flex-direction:row!important}
   html[dir=rtl] .site-nav{align-items:stretch!important}

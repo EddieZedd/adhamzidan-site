@@ -83,6 +83,7 @@ html[dir=rtl] .home-bot,html[dir=rtl] .home-mid{display:none}
   html[dir=rtl] .home-nav{margin-top:62px!important}
   html[dir=rtl] .home-contact{margin-bottom:2px!important}
   html[dir=rtl] .home-nav a:first-child + .mbr{height:3.5px!important}
+  html.no-waseem[dir=rtl] .home-nav a:first-child + .mbr{height:9.5px!important}
   html[dir=rtl] .lang-switch{left:0}
   html[dir=rtl] footer .wrap > div{flex-direction:row!important}
   html[dir=rtl] .site-nav{align-items:stretch!important}
@@ -112,6 +113,7 @@ for _f in os.listdir(OUT):
         _s = _s.replace('Adham Zidan (أدهم زيدان): composer, performer and sound sculptor. Cairo | Bern | Berlin.', 'أدهم زيدان (Adham Zidan): مؤلف وموسيقي ومهندس صوت. القاهرة | برن | برلين.')
         if _f == 'index.html':
             _s = _s.replace('<nav aria-label="Main" style="margin-top:128px;', '<nav class="home-nav" aria-label="Main" style="margin-top:128px;', 1)
+            _s = _s.replace('</head>', '<script>(function(){try{var c=document.createElement("canvas").getContext("2d"),t="نبذة ألبومات";c.font="24px monospace";var a=c.measureText(t).width;c.font="24px Waseem, monospace";if(Math.abs(c.measureText(t).width-a)<0.5)document.documentElement.classList.add("no-waseem")}catch(e){}})();</script>\n</head>', 1)
             _s = _s.replace('<h1 style="margin:0">', '<img class="home-mono" src="../images/monogram.png" alt="" aria-hidden="true"><h1 style="margin:0">', 1)
             _s = _s.replace('>نبذة</a>', '>نبذة</a><span class="mbr"></span>', 1).replace('>صوت</a>', '>صوت</a><span class="mbr"></span>', 1)
             _s = _s.replace('<span style="display:inline-flex;gap:inherit;align-items:baseline"><a href="mailto:eddie@adhamzidan.com">eddie@adhamzidan.com</a></span>', '<a href="mailto:eddie@adhamzidan.com">eddie@adhamzidan.com</a><span class="mbr"></span>', 1)
