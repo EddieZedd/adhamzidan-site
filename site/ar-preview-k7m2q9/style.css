@@ -138,12 +138,12 @@ html[dir=rtl] .home-bot,html[dir=rtl] .home-mid{display:none}
   html[dir=rtl] p.page-sub{font-size:15px!important}
   html[dir=rtl] .home-tag{font-size:19px!important}
   html[dir=rtl] .home-top{flex:0.55 1 0!important;min-height:64px!important}
-  html[dir=rtl] .home-mid{display:block;flex:1 1 0;min-height:32px}
+  html[dir=rtl] .home-mid{display:block;flex:0.8 1 0;min-height:28px}
   html[dir=rtl] .home-nav{margin-top:0!important;row-gap:0!important;column-gap:22px!important}
   html[dir=rtl] .home-nav a{font-size:24px!important;line-height:1.6!important}
-  html[dir=rtl] .home-nav a:first-child{position:relative;top:-5px}
-  html[dir=rtl] .home-gap{flex:1 1 0!important;min-height:32px!important}
-  html[dir=rtl] .home-gap + .home-contact, html[dir=rtl] .home-contact{margin-bottom:-24px!important}
+  html[dir=rtl] .home-nav a:first-child{position:relative;top:-9px}
+  html[dir=rtl] .home-gap{flex:1.2 1 0!important;min-height:32px!important}
+  html[dir=rtl] .home-gap + .home-contact, html[dir=rtl] .home-contact{margin-bottom:16px!important}
   html[dir=rtl] .lang-switch{left:0}
   html[dir=rtl] footer .wrap > div{flex-direction:row!important}
   html[dir=rtl] .site-nav{align-items:stretch!important}
