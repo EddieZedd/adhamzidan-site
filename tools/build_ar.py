@@ -75,6 +75,8 @@ html[dir=rtl] #az-player:not(.azp-phone){right:auto;left:16px}
   html[dir=rtl] .ph-cap{right:auto!important;left:16px!important;text-align:left!important}
   html[dir=rtl] footer .wrap > div, html[dir=rtl] footer .wrap > div > span, html[dir=rtl] footer .wrap > div > div{align-items:center!important}
   html[dir=rtl] p.page-sub{font-size:15px!important}
+  html[dir=rtl] .home-tag{font-size:19px!important}
+  html[dir=rtl] .home-contact .coffee{font-size:22px;line-height:1}
   html[dir=rtl] .site-nav{align-items:stretch!important}
   html[dir=rtl] .row:has(> .main ul), html[dir=rtl] .row:has(.proj3){row-gap:30px!important}
   html[dir=rtl] .site-nav a{text-align:left!important;justify-content:flex-end!important;top:0!important}
@@ -99,4 +101,13 @@ for _f in os.listdir(OUT):
             _m = re.compile(r'<p class="mut"(?= style="[^"]*21px)').search(_s, _h)
             if _m and _m.start() - _h < 600:
                 _s = _s[:_m.start()] + '<p class="mut page-sub"' + _s[_m.end():]
+        if _f == 'index.html':
+            _s = _s.replace('<nav aria-label="Main" style="margin-top:128px;', '<nav class="home-nav" aria-label="Main" style="margin-top:128px;', 1)
+            _s = _s.replace('>نبذة</a>', '>نبذة</a><span class="mbr"></span>', 1).replace('>صوت</a>', '>صوت</a><span class="mbr"></span>', 1)
+            _s = _s.replace('<span style="display:inline-flex;gap:inherit;align-items:baseline"><a href="mailto:eddie@adhamzidan.com">eddie@adhamzidan.com</a>', '<a href="mailto:eddie@adhamzidan.com">eddie@adhamzidan.com</a><span class="mbr"></span>', 1)
+            _s = _s.replace('aria-label="Buy Me a Coffee">☕</a></span>', 'aria-label="Buy Me a Coffee" class="coffee">☕</a>', 1)
+            _s = _s.replace('<p style="margin:0;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center">', '<p class="home-contact" style="margin:0;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;align-items:center">', 1)
+            _s = _s.replace('<div style="flex:1.75 1 0;min-height:96px"></div>', '<div class="home-gap" style="flex:1.75 1 0;min-height:96px"></div>', 1)
+            _s = _s.replace('<p style="margin:0;font-size:24px;', '<p class="home-tag" style="margin:0;font-size:24px;')
+            assert _s.count('class="mbr"') == 3 and _s.count('home-tag') == 2 and 'class="coffee"' in _s, 'home page markup changed'
         open(_p, 'w').write(_s)
