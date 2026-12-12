@@ -136,6 +136,8 @@ html[dir=rtl] .home-bot,html[dir=rtl] .home-mid{display:none}
   html[dir=rtl] .ph-cap{right:auto!important;left:16px!important;text-align:left!important}
   html[dir=rtl] footer .wrap > div, html[dir=rtl] footer .wrap > div > span, html[dir=rtl] footer .wrap > div > div{align-items:center!important}
   html[dir=rtl] p.page-sub{font-size:15px!important}
+  html[dir=rtl] .btn.mut[style*="dashed"]{font-size:14px!important;padding:10px 16px!important}
+  html[dir=rtl] .btn.mut[style*="dashed"] a{white-space:nowrap}
   html[dir=rtl] .home-tag{font-size:19px!important}
   html[dir=rtl] .home-top{flex:0.55 1 0!important;min-height:64px!important}
   html[dir=rtl] .home-mid{display:block;flex:0.8 1 0;min-height:28px}
