@@ -31,7 +31,6 @@ a:hover{color:#5F8E5C}
 [dir=rtl] .proj3>article>h3{align-self:baseline}
 [dir=rtl] .proj3 .pbody{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 [dir=rtl] .proj3 .pbody>.btn{text-align:center}
-[dir=rtl] .proj3 .pbody{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 /* ---------- shared additions ---------- */
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
