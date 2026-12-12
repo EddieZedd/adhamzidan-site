@@ -80,7 +80,8 @@ html[dir=rtl] .home-bot,html[dir=rtl] .home-mid{display:none}
   html[dir=rtl] .btn.mut[style*="dashed"] a{white-space:nowrap}
   html[dir=rtl] .home-tag{font-size:19px!important}
   html[dir=rtl] nav.home-nav[aria-label=Main] > a.disp{font-size:24px!important;line-height:20px!important}
-  html[dir=rtl] .home-nav{margin-top:66px!important}
+  html[dir=rtl] .home-nav{margin-top:62px!important}
+  html[dir=rtl] .home-contact{margin-bottom:4px!important}
   html[dir=rtl] .lang-switch{left:0}
   html[dir=rtl] footer .wrap > div{flex-direction:row!important}
   html[dir=rtl] .site-nav{align-items:stretch!important}
