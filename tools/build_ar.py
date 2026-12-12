@@ -43,7 +43,7 @@ rep("for k, lab in (('all', 'All'), ('music', 'Music'), ('sound', 'Sound')))", "
 rep("    b = b.replace('{{count}} releases', f'<span class=\"count\">{len(data)}</span> releases')",
     "    b = b.replace('الإصدارات: {{count}}', 'الإصدارات: <span class=\"count\">' + str(len(data)).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')) + '</span>')")
 rep("    hint = 'Hover over a cover to see the role, click to listen'", "    hint = 'مرّر المؤشر على الغلاف لترى الدور، واضغط للاستماع'")
-rep("<span class=\"hint-touch\">Tap a cover to see the role, tap again to listen</span>", "<span class=\"hint-touch\">المس الغلاف لترى الدور، والمسه مرة أخرى للاستماع</span>")
+rep("<span class=\"hint-touch\">Tap a cover to see the role, tap again to listen</span>", "<span class=\"hint-touch\">اضغط على الغلاف لترى الدور، ومرة أخرى للاستماع</span>")
 # page head: Arabic, right to left, not for search engines, files one folder up
 rep('<html lang="en">', '<html lang="ar" dir="rtl">')
 rep('<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex, nofollow">')
