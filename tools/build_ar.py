@@ -112,6 +112,7 @@ for _f in os.listdir(OUT):
             _m = re.compile(r'<p class="mut"(?= style="[^"]*21px)').search(_s, _h)
             if _m and _m.start() - _h < 600:
                 _s = _s[:_m.start()] + '<p class="mut page-sub"' + _s[_m.end():]
+        _s = _s.replace('Adham Zidan (أدهم زيدان): composer, performer and sound sculptor. Cairo | Bern | Berlin.', 'أدهم زيدان (Adham Zidan): مؤلف وموسيقي ومهندس صوت. القاهرة | برن | برلين.')
         if _f == 'index.html':
             _s = _s.replace('<nav aria-label="Main" style="margin-top:128px;', '<nav class="home-nav" aria-label="Main" style="margin-top:128px;', 1)
             _s = _s.replace('>نبذة</a>', '>نبذة</a><span class="mbr"></span>', 1).replace('>صوت</a>', '>صوت</a><span class="mbr"></span>', 1)
