@@ -168,6 +168,7 @@ html[dir=rtl] .home-bot,html[dir=rtl] .home-mid{display:none}
 }
 /* phones and narrow windows: fixed text widths from the canvas give way, long lines wrap */
 @media (max-width:1024px){
+  html[dir=rtl] .proj3 .pbody > p{min-height:0!important}
   [dir=rtl] [style*="width: "]{width:auto!important;max-width:100%!important}
   [dir=rtl] p{white-space:normal!important}
 }
