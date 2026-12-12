@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Build the Arabic preview (canvas/ar/*-ar.dc.html) into an unlisted folder of the site.
+"""Build the Arabic site (canvas/ar/*-ar.dc.html) into site/ar/, adhamzidan.com/ar/.
 
-It is not linked from the English pages, not in the sitemap, and each page asks search
-engines not to index it. Run after tools/build.py:  python3 tools/build_ar.py
+Each Arabic page links to its English version with the globe, and both are marked as
+translations of each other for search engines. Run after tools/build.py:  python3 tools/build_ar.py
 """
 import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FOLDER = 'ar-preview-k7m2q9'   # the unlisted address: adhamzidan.com/ar-preview-k7m2q9/
+FOLDER = 'ar'   # adhamzidan.com/ar/
 
 src = open(os.path.join(ROOT, 'tools', 'build.py')).read()
 src = src[:src.index('# Cache-busting')]          # the page building part only
@@ -46,7 +46,6 @@ rep("    hint = 'Hover over a cover to see the role, click to listen'", "    hin
 rep("<span class=\"hint-touch\">Tap a cover to see the role, tap again to listen</span>", "<span class=\"hint-touch\">اضغط على الغلاف لترى الدور، ومرة أخرى للاستماع</span>")
 # page head: Arabic, right to left, not for search engines, files one folder up
 rep('<html lang="en">', '<html lang="ar" dir="rtl">')
-rep('<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex, nofollow">')
 rep('family=Jost:wght@400;500&family=Barlow+Condensed:wght@500&display=swap', 'family=Jost:wght@400;500&family=Barlow+Condensed:wght@500&family=Aref+Ruqaa:wght@400;700&family=Noto+Sans+Arabic:wght@400;500&display=swap', 2)
 rep('href="images/favicon.png"', 'href="../images/favicon.png"')
 rep('href="images/apple-touch-icon.png"', 'href="../images/apple-touch-icon.png"')
@@ -111,6 +110,12 @@ for _f in os.listdir(OUT):
             if _m and _m.start() - _h < 600:
                 _s = _s[:_m.start()] + '<p class="mut page-sub"' + _s[_m.end():]
         _s = _s.replace('Adham Zidan (أدهم زيدان): composer, performer and sound sculptor. Cairo | Bern | Berlin.', 'أدهم زيدان (Adham Zidan): مؤلف وموسيقي ومهندس صوت. القاهرة | برن | برلين.')
+        _u = 'https://adhamzidan.com/' + ('' if _f == 'index.html' else _f)
+        _a = 'https://adhamzidan.com/ar/' + ('' if _f == 'index.html' else _f)
+        if 'rel="canonical"' not in _s:
+            _s = _s.replace('</head>', f'<link rel="canonical" href="{_a}">\n<meta property="og:url" content="{_a}">\n<meta property="og:locale" content="ar_AR">\n'
+                            f'<link rel="alternate" hreflang="ar" href="{_a}">\n<link rel="alternate" hreflang="en" href="{_u}">\n'
+                            f'<link rel="alternate" hreflang="x-default" href="{_u}">\n</head>', 1)
         if _f == 'index.html':
             _s = _s.replace('<nav aria-label="Main" style="margin-top:128px;', '<nav class="home-nav" aria-label="Main" style="margin-top:128px;', 1)
             _s = _s.replace('</head>', '<script>(function(){try{var c=document.createElement("canvas").getContext("2d"),t="نبذة ألبومات";c.font="24px monospace";var a=c.measureText(t).width;c.font="24px Waseem, monospace";if(Math.abs(c.measureText(t).width-a)<0.5)document.documentElement.classList.add("no-waseem")}catch(e){}})();</script>\n</head>', 1)

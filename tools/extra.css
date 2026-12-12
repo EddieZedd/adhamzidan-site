@@ -96,3 +96,14 @@ a:focus-visible,button:focus-visible,.rec:focus-visible{outline:2px solid #5F8E5
 @media (min-width:1729px){
   section.ph{max-width:1728px;margin-left:auto!important;margin-right:auto!important}
 }
+
+/* Front page: monogram above the name on phones only; it sits in the empty space and moves nothing */
+.home-mono{display:none}
+@media (max-width:760px){
+  div:has(> .home-mono){position:relative}
+  .home-mono{display:block;position:absolute;left:50%;bottom:calc(100% + 28px);transform:translateX(-50%);height:64px;width:auto}
+}
+
+/* Language switch (globe): stays grey, no colour change on hover or touch */
+.lang-switch,.lang-switch:hover,.lang-switch:active,.lang-switch:focus{color:#A7A49D!important;-webkit-tap-highlight-color:transparent}
+.site-nav .lang-switch{align-self:center}

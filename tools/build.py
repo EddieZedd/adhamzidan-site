@@ -72,7 +72,7 @@ def radio(s):
     mix = lambda feed: 'https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&light=0&feed=' + feed.replace('/', '%2F')
     reps = [
         ('Mixcloud player', 'kaleidophone', embed(mix('/AdhamZidan/playlists/kaleidophone/'), 120, 'Kaleidophone on Mixcloud', 'allow="autoplay"')),
-        ('Mixcloud player', 'music-from-the-hive', embed(mix('/AdhamZidan/playlists/music-from-the-hive/'), 120, 'Music from the Hive on Mixcloud', 'allow="autoplay"')),
+        ('Mixcloud player', 'music-from-the-hive', embed(mix('/AdhamZidan/playlists/music-from-the-hive/'), 120, 'Music From The Hive on Mixcloud', 'allow="autoplay"')),
         ('SoundCloud', 'katalog-bltnm', embed('https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/mada-masr/katalog-bltnm-shabjdeed-al-nather-shabmouri03&color=%235f8e5c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false',
                                               166, 'Katalog episode 3 on SoundCloud', 'allow="autoplay"')),
         ('Apple Podcasts', 'podcasts.apple.com', embed('https://embed.podcasts.apple.com/tr/podcast/katalog-%D9%83%D8%AA%D8%A7%D9%84%D9%88%D8%AC/id1571743921?theme=dark',
@@ -136,8 +136,21 @@ for name, (fname, title) in PAGES.items():
         return m.group(0) if n_ph[0] == 1 else m.group(0).replace('<img class="ph-img" ', '<img class="ph-img" loading="lazy" decoding="async" ', 1)
     b = re.sub(r'<img class="ph-img" ', lazy, b)
     if name != 'Main': b = header(b)
+    # language switch: a globe linking to the Arabic version of the same page
+    if not name.endswith('-ar'):
+        _g = ('<a href="ar/' + PAGES[name][0] + '" lang="ar" class="lang-switch" aria-label="العربية" title="العربية" '
+              'style="display:inline-flex;align-items:center;color:#A7A49D;line-height:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>')
+        if name in ('Main',):
+            b = b.replace('<div style="position:relative;min-height:100vh;overflow:hidden">', '<div style="position:relative;min-height:100vh;overflow:hidden">\n<p style="position:absolute;top:20px;right:24px;margin:0;z-index:2">' + _g + '</p>', 1)
+        else:
+            _i = b.index('<nav id="site-nav"'); _j = b.index('</nav>', _i)
+            b = b[:_j] + _g + b[_j:]
+        assert 'lang-switch' in b, name
     if name == 'Main':
         b = b.replace('<nav aria-label="Main" style="margin-top:128px;', '<nav class="home-nav" aria-label="Main" style="margin-top:128px;', 1)
+        # monogram above the name, phones only, placed so nothing else moves
+        b = b.replace('<h1 style="margin:0">', '<img class="home-mono" src="images/monogram.png" alt="" aria-hidden="true"><h1 style="margin:0">', 1)
+        assert 'home-mono' in b
         b = b.replace('>About</a>', '>About</a><span class="mbr"></span>', 1)
         b = b.replace('>Sound</a>', '>Sound</a><span class="mbr"></span>', 1)
         # cities line in normal case
@@ -218,7 +231,7 @@ PAGE_DESC = {
     'discography.html': 'Records Adham Zidan has played on, produced, recorded, mixed or mastered, with Maurice Louca, The Invisible Hands, Alvarius B., Nadah El Shazly and others.',
     'music.html': 'Projects with Adham Zidan as composer or performer: How It Ends, Baskot Lel Baltageyya, Another Time Ensemble and The Invisible Hands.',
     'sound.html': 'Adham Zidan as sound engineer: live sound and touring, studio work, and sound for film and theatre.',
-    'radio.html': 'Radio shows and podcasts by Adham Zidan: Kaleidophone on Ma3azef, Music from the Hive on stegi.radio, and the Katalog podcast for Mada Masr.',
+    'radio.html': 'Radio shows and podcasts by Adham Zidan: Kaleidophone on Ma3azef, Music From The Hive on stegi.radio, and the Katalog podcast for Mada Masr.',
     'more.html': 'Curation, teaching, acting and voice work by Adham Zidan.',
     'hire.html': 'Hire Adham Zidan for composition, arrangement, production, band work, music selection, curation, teaching, studio and live sound.',
     'credits.html': 'Full credits for Adham Zidan as musician and as engineer.',
@@ -241,6 +254,9 @@ for _p in _glob.glob(f'{OUT}/*.html'):
     _s = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{_d}">', _s, count=1)
     _extra = (f'<link rel="canonical" href="{_url}">\n<meta property="og:url" content="{_url}">\n'
               '<meta property="og:site_name" content="Adham Zidan">\n<meta name="twitter:card" content="summary_large_image">\n')
+    _ar = SITE_URL + 'ar/' + ('' if _name == 'index.html' else _name)
+    _extra += (f'<link rel="alternate" hreflang="en" href="{_url}">\n<link rel="alternate" hreflang="ar" href="{_ar}">\n'
+               f'<link rel="alternate" hreflang="x-default" href="{_url}">\n')
     if _name == 'index.html':
         _extra += '<script type="application/ld+json">' + json.dumps(PROFILE, ensure_ascii=False) + '</script>\n'
     _s = _s.replace('<meta name="theme-color"', _extra + '<meta name="theme-color"', 1)
@@ -250,6 +266,8 @@ with open(f'{OUT}/sitemap.xml', 'w') as _f:
     _f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for _name in ['index.html'] + sorted(n for n in PAGE_DESC if n != 'index.html'):
         _f.write(f'  <url><loc>{SITE_URL}{"" if _name == "index.html" else _name}</loc><lastmod>{_today}</lastmod></url>\n')
+    for _name in ['index.html'] + sorted(n for n in PAGE_DESC if n != 'index.html'):
+        _f.write(f'  <url><loc>{SITE_URL}ar/{"" if _name == "index.html" else _name}</loc><lastmod>{_today}</lastmod></url>\n')
     _f.write('</urlset>\n')
 with open(f'{OUT}/robots.txt', 'w') as _f:
     _f.write(open(os.path.join(ROOT, 'tools', 'robots.txt')).read().rstrip() + f'\n\nSitemap: {SITE_URL}sitemap.xml\n')

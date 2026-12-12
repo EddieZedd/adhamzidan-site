@@ -137,6 +137,10 @@ a:focus-visible,button:focus-visible,.rec:focus-visible{outline:2px solid #5F8E5
   .home-mono{display:block;position:absolute;left:50%;bottom:calc(100% + 28px);transform:translateX(-50%);height:64px;width:auto}
 }
 
+/* Language switch (globe): stays grey, no colour change on hover or touch */
+.lang-switch,.lang-switch:hover,.lang-switch:active,.lang-switch:focus{color:#A7A49D!important;-webkit-tap-highlight-color:transparent}
+.site-nav .lang-switch{align-self:center}
+
 /* Arabic preview: menu and filter buttons in Waseem at the sizes used on the canvas */
 [dir=rtl] .home-nav a{font-size:30px!important}
 [dir=rtl] .filter{font-family:'AZ Cond','Futura Condensed Medium','Futura','Barlow Condensed','Waseem','Aref Ruqaa',sans-serif!important;font-size:22px!important}
