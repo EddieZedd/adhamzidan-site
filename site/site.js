@@ -109,23 +109,14 @@ azInit();
 })();
 
 // Random tune from SoundCloud, started by the visitor's first click.
-// Picks from soundcloud.com/adhamzidan (own tracks and reposts), never Katalog, the Khyam Allami interview, or the DJ mixes (Painless Listening, dublab, Radio Bollwerk).
+// Picks only from these records (Maurice Louca, Asher Gamedze with Another Time Ensemble, Baskot, Alvarius B., The Invisible Hands, Today Is Tomorrow), never Katalog, the Khyam Allami interview, or the DJ mixes (Painless Listening, dublab, Radio Bollwerk).
 (function () {
   var SC_LIST = [
     'maurice-louca/sets/bar-y-fera',
     'maurice-louca/el-gawhara',
     'leguesswho/sets/asher-gamedze-with-another',
     'cookiesforthugs/sets/baskot-lel-baltageyya',
-    'nancy-mounir/sets/nozhet-el-nofous-1',
-    'mostakell/ayez-awsal-lekhfa',
-    'kelabcairo/sets/f9if36s4f0sl',
-    'akuphone/sets/the-green-dogs-of-dahshur',
-    'landofkush/sets/sand-enigma',
-    'clandestinequartet/sets/one-for-the-fossa-two-for-the',
-    'youssraelhawary/sets/nooum-nasyeen',
-    'nadahelshazly/sets/ahwar-1',
     'collapsingfaith/alvarius-b-wanted-man',
-    'nawarecordings/sets/the-dwarfs-of-east-agouza-bes',
     'the-invisible-hands/sets/teslam',
     'todayistomorrow/sets/whats-to-want',
     'the-invisible-hands/sets/insect-dilemma-disallowed-b-w'
