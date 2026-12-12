@@ -70,12 +70,19 @@ s = open(os.path.join(OUT, 'style.css')).read() + '''
 [dir=rtl] .filter{font-family:'AZ Cond','Futura Condensed Medium','Futura','Barlow Condensed','Waseem','Aref Ruqaa',sans-serif!important;font-size:22px!important}
 /* the random player sits bottom left in Arabic */
 html[dir=rtl] #az-player:not(.azp-phone){right:auto;left:16px}
+html[dir=rtl] .home-bot{display:none}
 /* phones: photo caption bottom left, footer icons centred on the email line, smaller page subtitles */
 @media (max-width:760px){
   html[dir=rtl] .ph-cap{right:auto!important;left:16px!important;text-align:left!important}
   html[dir=rtl] footer .wrap > div, html[dir=rtl] footer .wrap > div > span, html[dir=rtl] footer .wrap > div > div{align-items:center!important}
   html[dir=rtl] p.page-sub{font-size:15px!important}
   html[dir=rtl] .home-tag{font-size:19px!important}
+  html[dir=rtl] .home-top{flex:1 1 0!important;min-height:56px!important}
+  html[dir=rtl] .home-bot{display:block;flex:1 1 0;min-height:0}
+  html[dir=rtl] .home-nav{margin-top:44px!important;row-gap:0!important;column-gap:22px!important}
+  html[dir=rtl] .home-nav a{font-size:24px!important;line-height:1.6!important}
+  html[dir=rtl] .home-gap{flex:0 0 44px!important;min-height:44px!important}
+  html[dir=rtl] .lang-switch{left:0}
   html[dir=rtl] .home-contact .coffee{font-size:22px;line-height:1}
   html[dir=rtl] .site-nav{align-items:stretch!important}
   html[dir=rtl] .row:has(> .main ul), html[dir=rtl] .row:has(.proj3){row-gap:30px!important}
@@ -109,5 +116,8 @@ for _f in os.listdir(OUT):
             _s = _s.replace('<p style="margin:0;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center">', '<p class="home-contact" style="margin:0;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;align-items:center">', 1)
             _s = _s.replace('<div style="flex:1.75 1 0;min-height:96px"></div>', '<div class="home-gap" style="flex:1.75 1 0;min-height:96px"></div>', 1)
             _s = _s.replace('<p style="margin:0;font-size:24px;', '<p class="home-tag" style="margin:0;font-size:24px;')
+            _s = _s.replace('<div style="flex:1 1 0;min-height:96px"></div>', '<div class="home-top" style="flex:1 1 0;min-height:96px"></div>', 1)
+            _s = _s.replace('</p>\n</div>\n<p style="position:absolute;top:20px;left:24px', '</p>\n<div class="home-bot"></div>\n</div>\n<p style="position:absolute;top:20px;left:24px', 1)
+            assert 'home-bot' in _s and 'home-top' in _s, 'home spacers'
             assert _s.count('class="mbr"') == 3 and _s.count('home-tag') == 2 and 'class="coffee"' in _s, 'home page markup changed'
         open(_p, 'w').write(_s)
