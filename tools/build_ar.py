@@ -79,13 +79,8 @@ html[dir=rtl] .home-bot,html[dir=rtl] .home-mid{display:none}
   html[dir=rtl] .btn.mut[style*="dashed"]{font-size:14px!important;padding:10px 16px!important}
   html[dir=rtl] .btn.mut[style*="dashed"] a{white-space:nowrap}
   html[dir=rtl] .home-tag{font-size:19px!important}
-  html[dir=rtl] .home-top{flex:0.55 1 0!important;min-height:64px!important}
-  html[dir=rtl] .home-mid{display:block;flex:0.8 1 0;min-height:28px}
-  html[dir=rtl] .home-nav{margin-top:0!important;row-gap:0!important;column-gap:22px!important}
-  html[dir=rtl] .home-nav a{font-size:24px!important;line-height:1.6!important}
+  html[dir=rtl] nav.home-nav[aria-label=Main] > a.disp{font-size:24px!important;line-height:32px!important}
   html[dir=rtl] .home-nav a:first-child{position:relative;top:-19px}
-  html[dir=rtl] .home-gap{flex:1.2 1 0!important;min-height:32px!important}
-  html[dir=rtl] .home-gap + .home-contact, html[dir=rtl] .home-contact{margin-bottom:16px!important}
   html[dir=rtl] .lang-switch{left:0}
   html[dir=rtl] footer .wrap > div{flex-direction:row!important}
   html[dir=rtl] .site-nav{align-items:stretch!important}
@@ -115,6 +110,7 @@ for _f in os.listdir(OUT):
         _s = _s.replace('Adham Zidan (أدهم زيدان): composer, performer and sound sculptor. Cairo | Bern | Berlin.', 'أدهم زيدان (Adham Zidan): مؤلف وموسيقي ومهندس صوت. القاهرة | برن | برلين.')
         if _f == 'index.html':
             _s = _s.replace('<nav aria-label="Main" style="margin-top:128px;', '<nav class="home-nav" aria-label="Main" style="margin-top:128px;', 1)
+            _s = _s.replace('<h1 style="margin:0">', '<img class="home-mono" src="../images/monogram.png" alt="" aria-hidden="true"><h1 style="margin:0">', 1)
             _s = _s.replace('>نبذة</a>', '>نبذة</a><span class="mbr"></span>', 1).replace('>صوت</a>', '>صوت</a><span class="mbr"></span>', 1)
             _s = _s.replace('<span style="display:inline-flex;gap:inherit;align-items:baseline"><a href="mailto:eddie@adhamzidan.com">eddie@adhamzidan.com</a></span>', '<a href="mailto:eddie@adhamzidan.com">eddie@adhamzidan.com</a><span class="mbr"></span>', 1)
             _s = _s.replace('aria-label="Buy Me a Coffee">☕</a></span>', 'aria-label="Buy Me a Coffee" class="coffee">☕</a>', 1)

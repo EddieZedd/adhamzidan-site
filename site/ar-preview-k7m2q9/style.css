@@ -130,6 +130,13 @@ a:focus-visible,button:focus-visible,.rec:focus-visible{outline:2px solid #5F8E5
   section.ph{max-width:1728px;margin-left:auto!important;margin-right:auto!important}
 }
 
+/* Front page: monogram above the name on phones only; it sits in the empty space and moves nothing */
+.home-mono{display:none}
+@media (max-width:760px){
+  div:has(> .home-mono){position:relative}
+  .home-mono{display:block;position:absolute;left:50%;bottom:calc(100% + 28px);transform:translateX(-50%);height:64px;width:auto}
+}
+
 /* Arabic preview: menu and filter buttons in Waseem at the sizes used on the canvas */
 [dir=rtl] .home-nav a{font-size:30px!important}
 [dir=rtl] .filter{font-family:'AZ Cond','Futura Condensed Medium','Futura','Barlow Condensed','Waseem','Aref Ruqaa',sans-serif!important;font-size:22px!important}
@@ -144,13 +151,8 @@ html[dir=rtl] .home-bot,html[dir=rtl] .home-mid{display:none}
   html[dir=rtl] .btn.mut[style*="dashed"]{font-size:14px!important;padding:10px 16px!important}
   html[dir=rtl] .btn.mut[style*="dashed"] a{white-space:nowrap}
   html[dir=rtl] .home-tag{font-size:19px!important}
-  html[dir=rtl] .home-top{flex:0.55 1 0!important;min-height:64px!important}
-  html[dir=rtl] .home-mid{display:block;flex:0.8 1 0;min-height:28px}
-  html[dir=rtl] .home-nav{margin-top:0!important;row-gap:0!important;column-gap:22px!important}
-  html[dir=rtl] .home-nav a{font-size:24px!important;line-height:1.6!important}
+  html[dir=rtl] nav.home-nav[aria-label=Main] > a.disp{font-size:24px!important;line-height:32px!important}
   html[dir=rtl] .home-nav a:first-child{position:relative;top:-19px}
-  html[dir=rtl] .home-gap{flex:1.2 1 0!important;min-height:32px!important}
-  html[dir=rtl] .home-gap + .home-contact, html[dir=rtl] .home-contact{margin-bottom:16px!important}
   html[dir=rtl] .lang-switch{left:0}
   html[dir=rtl] footer .wrap > div{flex-direction:row!important}
   html[dir=rtl] .site-nav{align-items:stretch!important}
