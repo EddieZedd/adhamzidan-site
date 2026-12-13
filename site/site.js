@@ -200,6 +200,7 @@ azInit();
     });
   }
 
+  var VOL = 50; // player volume, 0 to 100 (phones ignore it and use the device volume)
   var watchdog = null, gotProgress = false;
   function guard() {
     // If nothing is actually heard within 8 seconds (blocked or unavailable track), try another one
@@ -235,9 +236,10 @@ azInit();
     api.onload = function () {
       widget = SC.Widget(frame);
       var E = SC.Widget.Events;
-      widget.bind(E.READY, function () { if (!PHONE) guard(); playLoaded(); });
+      widget.bind(E.READY, function () { widget.setVolume(VOL); if (!PHONE) guard(); playLoaded(); });
       widget.bind(E.PLAY, function () {
         if (stopped) { widget.pause(); return; }
+        widget.setVolume(VOL);
         showCurrent(0);
       });
       widget.bind(E.PLAY_PROGRESS, function (e) { if (e && e.currentPosition > 0) gotProgress = true; });
