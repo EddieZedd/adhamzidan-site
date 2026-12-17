@@ -136,4 +136,6 @@ html .lang-switch[lang=en]{font-family:'AZ Cond','Futura Condensed Medium','Futu
   html[dir=rtl] .site-nav .lang-switch{justify-content:flex-end!important}
 }
 /* desktop Arabic menu: the Arabic items sit 6px up (globe-fix), EN moves with them so the baselines match */
-@media (min-width:761px){html[dir=rtl] header nav .lang-switch[lang=en]{position:relative;top:-2px}}
+@media (min-width:761px){html[dir=rtl] header nav .lang-switch[lang=en]{position:relative;top:-1px}}
+/* Credits section labels break onto two lines on desktop only */
+@media (max-width:760px){p.lab br{display:none}}
