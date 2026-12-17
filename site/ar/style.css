@@ -145,6 +145,12 @@ a:focus-visible,button:focus-visible,.rec:focus-visible{outline:2px solid #5F8E5
 .lang-switch[lang=ar]{font-family:'Waseem','Aref Ruqaa',serif!important;font-size:26px!important;font-weight:300!important;letter-spacing:0!important;text-transform:none!important;line-height:1!important}
 html .lang-switch[lang=en]{font-family:'AZ Cond','Futura Condensed Medium','Futura','Barlow Condensed',sans-serif!important;font-stretch:condensed;font-size:18px!important;font-weight:500!important;letter-spacing:0.1em!important;text-transform:uppercase;line-height:1!important}
 @media (max-width:760px){html .site-nav .lang-switch[lang=en]{font-size:24px!important}.site-nav .lang-switch[lang=ar]{font-size:30px!important}}
+/* phone menu: English items right-aligned, Arabic items left-aligned, language switch in line with them */
+@media (max-width:760px){
+  .site-nav .lang-switch{align-self:stretch!important;display:flex!important}
+  html:not([dir=rtl]) .site-nav a{text-align:right!important;justify-content:flex-end!important}
+  html[dir=rtl] .site-nav .lang-switch{justify-content:flex-end!important}
+}
 
 /* Arabic preview: menu and filter buttons in Waseem at the sizes used on the canvas */
 [dir=rtl] .home-nav a{font-size:30px!important}
