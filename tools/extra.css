@@ -122,3 +122,5 @@ html .lang-switch[lang=en]{font-family:'AZ Cond','Futura Condensed Medium','Futu
 @media (min-width:761px){html[dir=rtl] header nav .lang-switch[lang=en]{position:relative;top:-1px}}
 /* Credits section labels break onto two lines on desktop only */
 @media (max-width:760px){p.lab br{display:none}}
+/* Arabic phone menu: EN gets the same line height as the Arabic items, so it sits mid-way between the lines */
+@media (max-width:760px){html[dir=rtl] .site-nav .lang-switch[lang=en]{line-height:inherit!important;padding-top:14px!important}}
