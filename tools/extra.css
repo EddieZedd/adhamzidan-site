@@ -118,3 +118,5 @@ html .lang-switch[lang=en]{font-family:'AZ Cond','Futura Condensed Medium','Futu
   html:not([dir=rtl]) .site-nav a{text-align:right!important;justify-content:flex-end!important}
   html[dir=rtl] .site-nav .lang-switch{justify-content:flex-end!important}
 }
+/* desktop Arabic menu: the Arabic items sit 6px up (globe-fix), EN moves with them so the baselines match */
+@media (min-width:761px){html[dir=rtl] header nav .lang-switch[lang=en]{position:relative;top:-6px}}
