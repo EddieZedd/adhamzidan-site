@@ -107,3 +107,8 @@ a:focus-visible,button:focus-visible,.rec:focus-visible{outline:2px solid #5F8E5
 /* Language switch (globe): stays grey, no colour change on hover or touch */
 .lang-switch,.lang-switch:hover,.lang-switch:active,.lang-switch:focus{color:#A7A49D!important;-webkit-tap-highlight-color:transparent}
 .site-nav .lang-switch{align-self:center}
+
+/* language switch as text: ع on English pages, EN on Arabic pages */
+.lang-switch[lang=ar]{font-family:'Waseem','Aref Ruqaa',serif!important;font-size:26px!important;font-weight:300!important;letter-spacing:0!important;text-transform:none!important;line-height:1!important}
+html .lang-switch[lang=en]{font-family:'AZ Cond','Futura Condensed Medium','Futura','Barlow Condensed',sans-serif!important;font-stretch:condensed;font-size:18px!important;font-weight:500!important;letter-spacing:0.1em!important;text-transform:uppercase;line-height:1!important}
+@media (max-width:760px){html .site-nav .lang-switch[lang=en]{font-size:24px!important}.site-nav .lang-switch[lang=ar]{font-size:30px!important}}

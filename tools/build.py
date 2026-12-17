@@ -136,10 +136,10 @@ for name, (fname, title) in PAGES.items():
         return m.group(0) if n_ph[0] == 1 else m.group(0).replace('<img class="ph-img" ', '<img class="ph-img" loading="lazy" decoding="async" ', 1)
     b = re.sub(r'<img class="ph-img" ', lazy, b)
     if name != 'Main': b = header(b)
-    # language switch: a globe linking to the Arabic version of the same page
+    # language switch: ع (EN on Arabic pages) linking to the Arabic version of the same page
     if not name.endswith('-ar'):
         _g = ('<a href="ar/' + PAGES[name][0] + '" lang="ar" class="lang-switch" aria-label="العربية" title="العربية" '
-              'style="display:inline-flex;align-items:center;color:#A7A49D;line-height:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>')
+              'style="display:inline-flex;align-items:center;color:#A7A49D">ع</a>')
         if name in ('Main',):
             b = b.replace('<div style="position:relative;min-height:100vh;overflow:hidden">', '<div style="position:relative;min-height:100vh;overflow:hidden">\n<p style="position:absolute;top:20px;right:24px;margin:0;z-index:2">' + _g + '</p>', 1)
         else:
@@ -197,6 +197,7 @@ head_tpl = '''<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Barlow+Condensed:wght@500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Barlow+Condensed:wght@500&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&text=%D8%B9&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
